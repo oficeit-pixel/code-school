@@ -26,6 +26,7 @@
 @media(max-width:760px){.studio-layout{grid-template-columns:1fr;gap:0}.studio-layout .panel{margin-bottom:0}.studio-layout{margin-bottom:1rem}}
 .studio-board .on-route{box-shadow:inset 0 0 0 .2rem #8fc79d}.studio-board .on-route.tile-flag{box-shadow:inset 0 0 0 .2rem #dca75b}
 @media(max-width:480px){.studio-hero h1{font-size:2.05rem}.studio-hero p{font-size:.94rem}.studio-play .studio-board{max-width:16rem}.studio-cell{border-radius:.38rem}.studio-modes{gap:.33rem}.studio-modes button{padding:.45rem .6rem}.studio-layout .panel{padding:.85rem}}
+.code-view{background:#153b2f;color:#f2f9f3;border-radius:.7rem;margin-top:1rem;padding:.75rem 1rem}.code-view h3{font-size:1rem;margin:0}.code-view .meta{color:#cfdfd2}.code-view ol{padding-left:1.8rem;margin-bottom:.1rem}.code-view li{padding:.2rem .45rem}.code-view .bad-code{background:#ffddd1;color:#6b2010;border-radius:.3rem}
 </style>
 </head>
 <body>
@@ -184,13 +185,20 @@ Object.assign(ui, {
 });
 ui.studioShort=L('Робот ещё не у флага. Добавь или измени команды.','Робот ще не біля прапорця. Додай або зміни команди.','Der Roboter ist noch nicht an der Flagge. Ergänze oder ändere Befehle.','The robot is not at the flag yet. Add or change commands.');
 ui.studioProgress=L('Миссии мастерской','Місії майстерні','Werkstatt-Missionen','Workshop missions');
+ui.debugMission=L('3. Исправь маршрут','3. Виправ маршрут','3. Repariere die Route','3. Fix the route');
+ui.debugMissiongoal=L('Программа уже собрана, но одна команда неверна. Сначала предположи, на какой строке робот остановится. Затем запусти и замени только одну команду.','Програму вже зібрано, але одна команда неправильна. Спершу припусти, на якому рядку робот зупиниться. Потім запусти й заміни лише одну команду.','Das Programm ist fertig, aber ein Befehl ist falsch. Sage voraus, bei welcher Zeile der Roboter anhält. Starte es und ersetze nur einen Befehl.','The program is ready, but one command is wrong. Predict which line will stop the robot. Then run it and replace just one command.');
+ui.codeView=L('Тот же маршрут в коде','Той самий маршрут у коді','Dieselbe Route als Code','The same route in code');
+ui.codeOnly=L('Код обновляется, когда меняешь команды. Здесь он только для чтения.','Код оновлюється, коли змінюєш команди. Тут він лише для читання.','Der Code ändert sich mit den Befehlen. Hier kannst du ihn nur lesen.','The code changes with your commands. This preview is read-only.');
 
 const studioWidth=5, studioHeight=4, maxCommands=40;
 const studioTiles=Array.from({length:studioWidth*studioHeight},(_,i)=>i);
-const studioModes=['mission1','mission2','editor'];
+const studioMissions=['mission1','mission2','debugMission'];
+const studioModes=[...studioMissions,'editor'];
 const studioBase={start:16,goal:13,walls:[11,12,14,19],energy:[],theme:'night'};
 const studioPower={start:15,goal:4,walls:[6,8,13,16,18],energy:[11,7],theme:'forest'};
-const studioSeeds={mission1:studioBase,mission2:studioPower};
+const studioDebug={start:11,goal:4,walls:[6,12,16],energy:[],theme:'night'};
+const debugDraft=['up','up','up','right','right','right','right'];
+const studioSeeds={mission1:studioBase,mission2:studioPower,debugMission:studioDebug};
 const studioDeltas={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 function studioClone(x){return JSON.parse(JSON.stringify(x));}
 function studioMove(map,pos,dir){
@@ -238,13 +246,14 @@ function studioMap(raw){
 function studioState(raw){
  return {mode:studioModes.includes(raw?.mode)?raw.mode:'mission1',
   map:studioMap(raw?.map)||studioClone(studioBase),
-  routes:Object.fromEntries(studioModes.map(k=>[k,studioRoute(raw?.routes?.[k])||[]])),
-  done:studioModes.slice(0,2).filter(k=>Array.isArray(raw?.done)&&raw.done.includes(k))};
+  routes:Object.fromEntries(studioModes.map(k=>[k,studioRoute(raw?.routes?.[k])||(k==='debugMission'?[...debugDraft]:[])])),
+  done:studioMissions.filter(k=>Array.isArray(raw?.done)&&raw.done.includes(k))};
 }
 function createStudio({get,save,render,t,act,esc,app}){
  let tool='wall', hints=0, limit=0, feedback=null, undo=[], slot=null, pending=false;
  let token=0;
  const S=get;
+ const nextMode=()=>studioModes[studioModes.indexOf(S().mode)+1]||'editor';
  const map=()=>studioSeeds[S().mode]||S().map;
  const route=()=>S().routes[S().mode];
  const f=(key,args={})=>t(key).replace(/\{([a-z]+)\}/g,(_,x)=>args[x]??'');
@@ -280,9 +289,10 @@ function createStudio({get,save,render,t,act,esc,app}){
    '<div class="row pad flow">'+Object.keys(arrows).map(d=>act('s-dir-'+d,arrows[d],'quiet','aria-label="'+esc(t(d))+'" '+attr(r.length<maxCommands||slot!==null))).join('')+'</div><div class="row flow">'+
    act('s-step',t('step'),'quiet',attr(limit<r.length&&trace.hit===null))+act('s-run',t('run'),'action',attr(r.length))+act('s-rewind',t('rewind'),'quiet',attr(limit))+act('s-undo',t('undo'),'quiet',attr(r.length))+act('s-clear',t('clear'),'quiet',attr(r.length))+'</div>'+
    '<p class="feedback '+(feedback?.kind||'')+'" id="s-status" role="status">'+feedbackText()+'</p>'+
-   (feedback?.k==='victory'?'<p class="meta">'+t('selfCheck')+'</p>'+(mode==='editor'?'':act('s-next',t(mode==='mission1'?'mission2':'editor'),'action')):'')+
+   (feedback?.k==='victory'?'<p class="meta">'+t('selfCheck')+'</p>'+(mode==='editor'?'':act('s-next',t(nextMode()),'action')):'')+
    (hints<3?act('s-hint',f('hintButton',{n:hints+1})):'')+
    (hints?'<ol class="hint-list"><li>'+t('hintOne')+'</li>'+(hints>=2?'<li>'+t('hintTwo')+'</li>':'')+(hints===3?'<li>'+esc(hintPath?f('hintThree',{moves:hintPath.slice(0,2).map(x=>arrows[x]).join(' ')}):t('hintNone'))+'</li>':'')+'</ol>':'')+
+   (mode==='debugMission'?'<section class="code-view"><h3>'+t('codeView')+'</h3><p class="meta">'+t('codeOnly')+'</p><ol>'+r.map((d,i)=>'<li class="'+(trace.hit===i?'bad-code':'')+'"><code>robot.move(&quot;'+esc(d)+'&quot;);</code></li>').join('')+'</ol></section>':'')+
    (mode==='mission2'?'<div class="studio-note"><strong>'+t('debugAi')+'</strong><p>'+t('aiClaim')+'</p></div>':'')+
    (isEditor?'<div class="row flow">'+act('s-export',t('exportMap'),'action')+act('s-import',t('importMap'),'quiet',attr(!pending))+'<input id="s-file" type="file" accept=".json,application/json" hidden></div>':'')+
    '</section></div><div class="row">'+act('s-learn',t('guide'))+'</div>';
@@ -343,7 +353,7 @@ function createStudio({get,save,render,t,act,esc,app}){
  function click(a){
   const mode=S().mode,r=route();
   if(a==='s-next'||(a.startsWith('s-mode-')&&studioModes.includes(a.slice(7)))){
-   S().mode=a==='s-next'?(mode==='mission1'?'mission2':'editor'):a.slice(7);hints=0;reset();++token;pending=false;save();
+   S().mode=a==='s-next'?nextMode():a.slice(7);hints=0;reset();++token;pending=false;save();
   }else if(a.startsWith('s-dir-')&&Object.hasOwn(studioDeltas,a.slice(6))){
    if(slot!==null){r[slot]=a.slice(6);reset();save();}
    else if(r.length<maxCommands){r.push(a.slice(6));reset();save();}
@@ -422,13 +432,13 @@ function renderResources() {
  return '<h1>'+t('tools')+'</h1><p>'+t('ext')+'</p><div class="panel"><h2>Blockly Games</h2><p>'+t('blockly')+'</p><div class="row">'+(!frame?act('embed',t('embed')):'')+link(blockly,t('open'))+'</div>'+(frame?'<p>'+t('frameHelp')+'</p><iframe title="Blockly Games" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="'+esc(blockly)+'"></iframe>':'')+'</div><div class="panel"><h2>Scratch</h2><p>'+t('scratch')+'</p>'+link('https://scratch.mit.edu/ideas',t('open'))+'</div>';
 }
 function renderProgress() {
- return '<h1>'+t('progress')+'</h1><div class="panel"><p>'+t('done')+': <strong data-testid="lesson-count">'+data.lessons.length+' / '+lessons.length+'</strong></p><progress aria-label="'+t('done')+'" max="'+lessons.length+'" value="'+data.lessons.length+'"></progress><p>'+t('gamesDone')+': <strong data-testid="game-count">'+data.games.length+' / '+maps.length+'</strong></p><p>'+t('studioProgress')+': <strong id="s-done">'+data.studio.done.length+' / 2</strong></p><p>'+t(canSave?'privacy':'memory')+'</p>'+act('reset',t('reset'),'quiet')+'</div>';
+ return '<h1>'+t('progress')+'</h1><div class="panel"><p>'+t('done')+': <strong data-testid="lesson-count">'+data.lessons.length+' / '+lessons.length+'</strong></p><progress aria-label="'+t('done')+'" max="'+lessons.length+'" value="'+data.lessons.length+'"></progress><p>'+t('gamesDone')+': <strong data-testid="game-count">'+data.games.length+' / '+maps.length+'</strong></p><p>'+t('studioProgress')+': <strong id="s-done">'+data.studio.done.length+' / '+studioMissions.length+'</strong></p><p>'+t(canSave?'privacy':'memory')+'</p>'+act('reset',t('reset'),'quiet')+'</div>';
 }
 function render(focus) {
  document.documentElement.lang=data.lang;
  document.title=t('name');
  const i=index();
- app.innerHTML=header()+'<main class="shell" id="main" tabindex="-1">'+(i>=0?renderLesson(i):page==='studio'?workshop.render():page==='arcade'?renderArcade():page==='resources'?renderResources():page==='progress'?renderProgress():renderHome())+'</main><footer><div class="shell">'+t(canSave?'privacy':'memory')+' · v0.2.0</div></footer>';
+ app.innerHTML=header()+'<main class="shell" id="main" tabindex="-1">'+(i>=0?renderLesson(i):page==='studio'?workshop.render():page==='arcade'?renderArcade():page==='resources'?renderResources():page==='progress'?renderProgress():renderHome())+'</main><footer><div class="shell">'+t(canSave?'privacy':'memory')+' · v0.2.1-dev</div></footer>';
  if (focus) { const el=document.getElementById(focus); (el&&!el.disabled?el:document.getElementById('main')).focus({preventScroll:true}); }
 }
 function go(destination) {
@@ -460,7 +470,7 @@ app.addEventListener('click',e=>{
  if(!button) return;
  const a=button.dataset.action, i=index();
  if(ids.includes(a)) return go(a);
- if(a==='s-learn')return go(data.studio.mode==='mission2'?'if':'steps');
+ if(a==='s-learn')return go(data.studio.mode==='debugMission'?'debug':data.studio.mode==='mission2'?'if':'steps');
  if(a.startsWith('s-')&&page==='studio')return workshop.click(a);
  if(a.startsWith('go-')) return go(a.slice(3));
  if(a==='back') return go('home');
