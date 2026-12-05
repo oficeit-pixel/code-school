@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src https://blockly.games; base-uri 'none'; form-action 'none'">
+<title>Школа кода</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f7f4;color:#0e2821;font:1rem/1.55 system-ui,sans-serif}button,select,a{font:inherit}button,select{color:inherit}button{cursor:pointer}button:disabled{opacity:.54;cursor:default}a{color:#16583f}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #5866bc;outline-offset:3px}.shell{max-width:1120px;margin:auto;padding:0 clamp(1rem,4vw,2rem)}header{background:#fff;border-bottom:1px solid #d7e3dc}header .shell{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding-top:.75rem;padding-bottom:.75rem}.brand{font-weight:850;font-size:1.16rem;white-space:nowrap}.logo{display:inline-grid;place-items:center;border-radius:.65rem;background:#c5f48f;color:#153923;width:2.4rem;height:2.4rem;margin-right:.5rem;font:800 1rem monospace}nav{display:flex;gap:.3rem;flex-wrap:wrap}nav button,select,.quiet{border:1px solid #cad9d1;background:white;border-radius:.65rem;padding:.49rem .7rem}nav button[aria-current=page]{background:#e2f6e6;border-color:#b4dabe;font-weight:750}.lang{display:flex;gap:.4rem;align-items:center;font-size:.86rem}.skip{position:absolute;left:1rem;top:-10rem;background:white;padding:.6rem;z-index:2}.skip:focus{top:.35rem}main{padding-top:1.4rem!important;padding-bottom:2rem!important;min-height:74vh}.hero{background:#123e30;border-radius:1.45rem;color:#fff;padding:clamp(1.2rem,5vw,3.4rem);display:grid;grid-template-columns:1fr minmax(0,.65fr);gap:2rem;align-items:center}.hero h1{font-weight:850;line-height:1.02;font-size:clamp(2.3rem,6vw,4.5rem);letter-spacing:-.055em;margin:.5rem 0}.hero p{color:#d4ece2;max-width:36rem}.eyebrow{font-weight:800;color:#c7f893;font-size:.88rem}.sample{padding:1.05rem;border-radius:1rem;background:#082c23;border:1px solid #497564;color:#c7f893;transform:rotate(-3deg);font:700 clamp(.78rem,2vw,1.05rem)/1.7 monospace}.sample span{color:#dbe8e5}.action{background:#c5f48f;border:1px solid #84b75f;color:#173721;border-radius:.7rem;font-weight:790;padding:.62rem .9rem}.quiet{font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:1rem}.grid button{text-align:left}.card,.panel{border:1px solid #d2e1d8;border-radius:1.1rem;background:#fff;padding:clamp(1rem,3vw,1.55rem)}.card{min-width:0}.card:hover,.quiet:hover{border-color:#779f8c}.glyph{font-size:1.65rem}.meta{display:block;color:#496459;font-size:.87rem;font-weight:650}.card strong{display:block;font-size:1.15rem;margin-top:.35rem}h1{font-size:clamp(1.7rem,4vw,3rem);line-height:1.12;margin:.65rem 0 1rem}h2{font-size:1.35rem;line-height:1.23}p{max-width:70ch}.panel{max-width:54rem;margin:1rem 0}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.choices{display:grid;gap:.5rem;max-width:26rem;margin:1rem 0}.choices button{text-align:left}.choices button[aria-pressed=true]{background:#e2f6e6;border-color:#7aaa91}.feedback{min-height:1.6rem;font-weight:720}.success{color:#146036}.try{color:#774119}pre{overflow:auto;padding:1rem;background:#163b2f;color:#e2f9da;border-radius:.8rem;font:1rem/1.55 monospace}.game{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1rem;align-items:start}.board{display:grid;gap:.3rem;max-width:17rem}.cell{display:grid;place-items:center;aspect-ratio:1;background:#edf5ee;border:1px solid #d1e0d4;border-radius:.4rem;font-size:1.25rem}.cell.wall{background:#527a69;border-color:#527a69}.cell.target{background:#fff2b6}.queue{display:flex;flex-wrap:wrap;gap:.3rem;min-height:1.7rem}.queue span{min-width:1.45rem;text-align:center;background:#e3f1fa;border-radius:.3rem}.pad button{min-width:3rem;min-height:2.75rem;font-size:1.13rem}.route-tabs[aria-current=true]{background:#e2f6e6;border-color:#7aaa91}iframe{border:1px solid #b9d0c1;width:100%;height:34rem;background:#fff;border-radius:.55rem}progress{width:min(100%,22rem);height:1rem;accent-color:#347f56}footer{border-top:1px solid #d7e3dc;padding:1rem 0;color:#496459;font-size:.9rem}.flow{margin-top:1rem}@media(max-width:640px){.hero,.game{grid-template-columns:1fr}.sample{transform:none}.lang{margin-left:auto}header nav{order:3;width:100%}}
+
+/* v0.2 project workshop */
+.studio-hero{position:relative;isolation:isolate;overflow:hidden;background:#133d2f;color:#f8fff9;padding:clamp(1.15rem,3.6vw,2.55rem);border-radius:1.35rem}
+.studio-hero:after{content:"";position:absolute;z-index:-1;width:23rem;height:23rem;right:-6rem;top:-7rem;border-radius:50%;opacity:.72;background:repeating-radial-gradient(circle,transparent 0 1.28rem,#79b28444 1.3rem 1.36rem,transparent 1.38rem 1.7rem)}
+.studio-hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:850;letter-spacing:-.04em;margin:.35rem 0 .55rem;max-width:18ch}.studio-hero p{color:#dcefe4;max-width:42rem;margin:0}
+.studio-modes{margin-top:1rem}.studio-layout{display:grid;gap:1rem;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}.studio-layout .panel{min-width:0}
+.studio-play h2,.studio-commands h2{margin-top:0}.studio-commands p:empty{margin:.4rem 0}
+.studio-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:28rem;gap:.35rem;border:1px solid #27483a;border-radius:1rem;background:#17372e;padding:.45rem}
+.studio-board.forest{background:#356642;border-color:#356642}.studio-cell{display:grid;place-items:center;border:1px solid #bbd2cc;border-radius:.55rem;aspect-ratio:1;min-width:0;background:#eaf5ef;color:#17372e;font:700 clamp(1.02rem,3vw,1.6rem) system-ui}
+.studio-board.forest .studio-cell{background:#f1f7dc;border-color:#c9d9a0}.studio-board .tile-wall{background:#56746b;color:white;border-color:#56746b}.studio-board.forest .tile-wall{background:#415b31;color:#fff;border-color:#415b31}
+.studio-board .tile-flag{background:#f9e9ab;border-color:#f7d86c}.studio-board .tile-battery{background:#d9eafd;border-color:#a3c0e4}.studio-board .has-bot{background:#c5f48f;border-color:#79a866}
+.studio-board button:hover{box-shadow:inset 0 0 0 2px #52788e}.studio-board button:focus-visible{outline-offset:0;outline-color:#9146ca}
+.studio-queue{display:flex;flex-wrap:wrap;gap:.35rem;min-height:2.3rem;padding:.55rem;background:#f3f7f6;border-radius:.55rem;overflow-wrap:anywhere}.studio-queue .cmd{min-width:2.55rem;border-radius:.5rem;padding:.32rem .45rem;font-variant-numeric:tabular-nums}
+.studio-queue .badcmd{background:#ffe2dc;color:#732810;border-color:#d98974}.studio-queue .badcmd[aria-pressed=true]{box-shadow:inset 0 0 0 2px #732810}
+.studio-layout button[aria-pressed=true],.studio-modes button[aria-pressed=true]{border-color:#729d84;background:#e2f6e6;font-weight:760}
+.editor-tools{padding:.7rem;background:#eef6ee;border-radius:.7rem;margin:.65rem 0}.editor-tools .row{gap:.35rem;margin-top:.3rem}.editor-tools .row button{padding:.32rem .49rem}.hint-list{padding-left:1.5rem}.hint-list li{margin-bottom:.4rem}.studio-note{margin-top:.85rem;background:#edf2ff;border:1px solid #cad7f2;padding:.65rem .85rem;border-radius:.7rem}.studio-note p{margin:.35rem 0}
+@media(max-width:760px){.studio-layout{grid-template-columns:1fr;gap:0}.studio-layout .panel{margin-bottom:0}.studio-layout{margin-bottom:1rem}}
+.studio-board .on-route{box-shadow:inset 0 0 0 .2rem #8fc79d}.studio-board .on-route.tile-flag{box-shadow:inset 0 0 0 .2rem #dca75b}
+@media(max-width:480px){.studio-hero h1{font-size:2.05rem}.studio-hero p{font-size:.94rem}.studio-play .studio-board{max-width:16rem}.studio-cell{border-radius:.38rem}.studio-modes{gap:.33rem}.studio-modes button{padding:.45rem .6rem}.studio-layout .panel{padding:.85rem}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Нужен JavaScript · Потрібен JavaScript · JavaScript ist erforderlich · JavaScript is required.</noscript>
+<script>const LANGS = ['ru','uk','de','en'];
+const L = (ru,uk,de,en) => ({ru,uk,de,en});
+const lessons = [
+ ['steps','🧭',L('Алгоритмы','Алгоритми','Algorithmen','Algorithms'),
+  L('Алгоритм — это список шагов к цели. Компьютер выполняет команды по порядку, поэтому даже верные команды можно перепутать.','Алгоритм — це список кроків до мети. Комп’ютер виконує команди за порядком, тому навіть правильні команди можна переплутати.','Ein Algorithmus ist eine Folge von Schritten zu einem Ziel. Ein Computer führt Anweisungen in der angegebenen Reihenfolge aus.','An algorithm is a list of steps toward a goal. A computer follows the given order, so even the right steps can go wrong if mixed up.'),
+  'right() → right() → down()',
+  L('Какая команда здесь выполнится последней?','Яка команда тут виконається останньою?','Welche Anweisung wird zuletzt ausgeführt?','Which instruction runs last?'),
+  ['right()','down()','up()'],1,
+  L('Читай стрелки слева направо.','Читай стрілки зліва направо.','Lies die Pfeile von links nach rechts.','Read the arrows from left to right.')],
+ ['vars','🧰',L('Переменные','Змінні','Variablen','Variables'),
+  L('Переменная хранит значение под именем. Можно прочитать очки и записать новое число.','Змінна зберігає значення під іменем. Можна прочитати кількість очок і записати нове число.','Eine Variable speichert einen Wert unter einem Namen. Du kannst den Punktestand lesen und einen neuen Wert speichern.','A variable stores a value under a name. You can read the score and store a new number.'),
+  'let score = 3;\nscore = score + 2;',
+  L('Сколько очков хранится в score после второй строки?','Скільки очок зберігається у score після другого рядка?','Welchen Wert hat score nach der zweiten Zeile?','What is the value of score after the second line?'),
+  ['2','3','5'],2,
+  L('Возьми прежнее значение 3 и прибавь 2.','Візьми попереднє значення 3 й додай 2.','Addiere 2 zum alten Wert 3.','Add 2 to the old value of 3.')],
+ ['if','🚦',L('Условия','Умови','Bedingungen','Conditionals'),
+  L('if проверяет условие. Если оно верно, выполняется первая ветка. Если нет, выполняется ветка else.','if перевіряє умову. Якщо вона істинна, виконується перша гілка. Інакше виконується гілка else.','if prüft eine Bedingung. Ist sie wahr, läuft der erste Zweig, sonst der Zweig nach else.','if checks a condition. If it is true, the first branch runs. Otherwise the else branch runs.'),
+  'let score = 2;\nif (score >= 5) {\n  win();\n} else {\n  nextRound();\n}',
+  L('Что выполнится при score = 2?','Що виконається при score = 2?','Was wird bei score = 2 ausgeführt?','What runs when score = 2?'),
+  ['win()','nextRound()',L('Обе команды','Обидві команди','Beide Anweisungen','Both instructions')],1,
+  L('Сравни 2 и 5: верно ли, что 2 больше или равно 5?','Порівняй 2 і 5: чи 2 більше або дорівнює 5?','Vergleiche 2 und 5: Ist 2 größer oder gleich 5?','Compare 2 and 5: is 2 greater than or equal to 5?')],
+ ['loops','🔁',L('Циклы','Цикли','Schleifen','Loops'),
+  L('Цикл повторяет набор команд. Здесь i начинается с нуля и увеличивается на один после каждого повтора.','Цикл повторює набір команд. Тут i починається з нуля й збільшується на один після кожного повторення.','Eine Schleife wiederholt Anweisungen. Hier beginnt i bei null und steigt nach jedem Durchlauf um eins.','A loop repeats instructions. Here i starts at zero and increases by one after each run.'),
+  'for (let i = 0; i < 3; i++) {\n  jump();\n}',
+  L('Сколько раз выполнится jump()?','Скільки разів виконається jump()?','Wie oft wird jump() ausgeführt?','How many times does jump() run?'),
+  ['2','3','4'],1,
+  L('Запиши значения i, которые меньше 3: 0, 1, 2.','Запиши значення i, менші за 3: 0, 1, 2.','Schreib die Werte für i auf, die kleiner als 3 sind: 0, 1, 2.','List the values of i that are less than 3: 0, 1, 2.')],
+ ['func','🛠️',L('Функции','Функції','Funktionen','Functions'),
+  L('Функция даёт имя набору действий. Ей можно передать число, а return вернёт результат.','Функція дає назву набору дій. Їй можна передати число, а return поверне результат.','Eine Funktion gibt einer Aufgabe einen Namen. Du kannst ihr eine Zahl übergeben, und return gibt das Ergebnis zurück.','A function gives an action a name. You can pass it a number, and return sends back the result.'),
+  'function double(n) {\n  return n * 2;\n}\ndouble(4);',
+  L('Что вернёт double(4)?','Що поверне double(4)?','Was gibt double(4) zurück?','What does double(4) return?'),
+  ['4','6','8'],2,
+  L('Подставь 4 вместо n и умножь на 2.','Підстав 4 замість n і помнож на 2.','Setze 4 für n ein und multipliziere mit 2.','Replace n with 4 and multiply by 2.')],
+ ['debug','🔎',L('Поиск ошибок','Пошук помилок','Fehlersuche','Debugging'),
+  L('Чтобы найти ошибку, предскажи результат, запусти программу и сравни. Меняй по одной строке, чтобы понять, что помогло.','Щоб знайти помилку, передбач результат, запусти програму й порівняй. Змінюй по одному рядку, щоб зрозуміти, що допомогло.','Sage das Ergebnis voraus, führe das Programm aus und vergleiche. Ändere jeweils nur eine Zeile, damit du weißt, was geholfen hat.','To find a bug, predict the result, run the program and compare. Change one line at a time so you know what fixed it.'),
+  'function add(a, b) {\n  return a - b;\n}\nadd(5, 2);  // → 3',
+  L('Какая строка исправит сложение, чтобы результат был 7?','Який рядок виправить додавання, щоб результат був 7?','Welche Zeile repariert die Addition, damit 7 herauskommt?','Which line fixes the addition so the result is 7?'),
+  ['return a + b;','return a * b;','return b - a;'],0,
+  L('Для сложения нужен плюс.','Для додавання потрібен плюс.','Zum Addieren brauchst du ein Pluszeichen.','Use a plus sign to add.')],
+];
+const maps = [
+ ['robot', 4, 3, 4, 11, [1,7,9]],
+ ['maze', 5, 4, 15, 4, [1,6,8,13,16,18]],
+];
+
+const ui = {
+ name:L('Школа кода','Школа коду','Code-Schule','Code School'),
+ skip:L('К содержимому','До вмісту','Zum Inhalt','Skip to content'),
+ lang:L('Язык','Мова','Sprache','Language'),
+ nav:L('Разделы','Розділи','Bereiche','Sections'),
+ home:L('Уроки','Уроки','Lektionen','Lessons'),
+ arcade:L('Игры','Ігри','Spiele','Games'),
+ resources:L('Ресурсы','Ресурси','Material','Resources'),
+ progress:L('Прогресс','Прогрес','Fortschritt','Progress'),
+ badge:L('Стартовый курс · 6 уроков','Початковий курс · 6 уроків','Einsteigerkurs · 6 Lektionen','Beginner course · 6 lessons'),
+ hero:L('Твой первый код','Твій перший код','Dein erster Code','Your first code'),
+ intro:L('От команд для робота до поиска ошибок. Читай короткие уроки, отвечай на вопросы и проверяй свои идеи в играх.','Від команд для робота до пошуку помилок. Читай короткі уроки, відповідай на запитання й випробовуй свої ідеї в іграх.','Von Roboterbefehlen bis zur Fehlersuche. Lies kurze Lektionen, beantworte Fragen und probiere deine Ideen in Spielen aus.','From robot commands to debugging. Read short lessons, answer questions and try your ideas in games.'),
+ start:L('Первый урок','Перший урок','Erste Lektion','First lesson'),
+ resume:L('Продолжить учиться','Продовжити навчання','Weiterlernen','Keep learning'),
+ course:L('Стартовый курс','Початковий курс','Einsteigerkurs','Starter course'),
+ lesson:L('Урок','Урок','Lektion','Lesson'),
+ practice:L('Проверь себя','Перевір себе','Teste dich','Check your understanding'),
+ correct:L('Верно!','Правильно!','Richtig!','Correct!'),
+ wrong:L('Не совсем. Попробуй ещё раз.','Не зовсім. Спробуй ще раз.','Nicht ganz. Versuch es noch einmal.','Not quite. Try again.'),
+ hint:L('Подсказка','Підказка','Tipp','Hint'),
+ next:L('Следующий урок','Наступний урок','Nächste Lektion','Next lesson'),
+ back:L('К списку уроков','До списку уроків','Zur Übersicht','Back to lessons'),
+ done:L('Пройдено','Пройдено','Abgeschlossen','Completed'),
+ playTitle:L('Роболаборатория','Роболабораторія','Roboterlabor','Robot lab'),
+ playIntro:L('Собери команды со стрелками и доведи робота до звезды. Не проходи через стены.','Склади команди зі стрілок і доведи робота до зірки. Не проходь крізь стіни.','Wähle Pfeilbefehle und bring den Roboter zum Stern. Fahre nicht durch Wände.','Build a sequence of arrow commands to get the robot to the star. Stay clear of walls.'),
+ robot:L('Первый маршрут','Перший маршрут','Erste Route','First route'),
+ maze:L('Лабиринт','Лабіринт','Labyrinth','Maze'),
+ board:L('Поле робота','Поле робота','Spielfeld','Robot grid'),
+ route:L('Твои команды','Твої команди','Deine Befehle','Your commands'),
+ noCmd:L('Добавь команды кнопками со стрелками.','Додай команди кнопками зі стрілками.','Füge Befehle mit den Pfeiltasten hinzu.','Add commands using the arrow buttons.'),
+ up:L('Вверх','Угору','Hoch','Up'),
+ right:L('Вправо','Праворуч','Rechts','Right'),
+ down:L('Вниз','Униз','Runter','Down'),
+ left:L('Влево','Ліворуч','Links','Left'),
+ undo:L('Убрать последнюю','Прибрати останню','Letzten löschen','Remove last'),
+ clear:L('Очистить','Очистити','Leeren','Clear'),
+ run:L('Запустить','Запустити','Starten','Run'),
+ arrived:L('Отлично, робот достиг звезды!','Чудово, робот дістався зірки!','Geschafft! Der Roboter hat den Stern erreicht.','Great, the robot reached the star!'),
+ blocked:L('Робот упёрся в стену или край поля. Проверь команды.','Робот натрапив на стіну або край поля. Перевір команди.','Der Roboter ist gegen eine Wand oder den Rand gefahren. Prüfe die Befehle.','The robot hit a wall or an edge. Check your commands.'),
+ short:L('Робот не дошёл до звезды. Измени маршрут.','Робот не дістався зірки. Зміни маршрут.','Der Roboter hat den Stern noch nicht erreicht. Ändere die Route.','The robot did not reach the star. Change the route.'),
+ tools:L('Учимся дальше','Навчаємося далі','Weiter entdecken','Keep exploring'),
+ ext:L('Сторонние сайты открываются в новой вкладке и требуют интернет. Основной курс и игры работают без интернета.','Сторонні сайти відкриваються в новій вкладці й потребують інтернету. Основний курс та ігри працюють без інтернету.','Externe Websites öffnen sich in einem neuen Tab und brauchen Internet. Der Kurs und die Spiele funktionieren offline.','External sites open in a new tab and need internet. The core course and games work offline.'),
+ blockly:L('Задачи с блоками','Завдання з блоками','Aufgaben mit Blöcken','Block-based puzzles'),
+ scratch:L('Идеи для анимаций и игр','Ідеї для анімацій та ігор','Ideen für Animation und Spiele','Ideas for animations and games'),
+ embed:L('Попробовать здесь','Спробувати тут','Hier ausprobieren','Try here'),
+ frameHelp:L('Если игра не загрузилась, открой её в новой вкладке.','Якщо гра не завантажилася, відкрий її в новій вкладці.','Falls das Spiel nicht lädt, öffne es in einem neuen Tab.','If the game does not load, open it in a new tab.'),
+ open:L('Открыть в новой вкладке','Відкрити в новій вкладці','In neuem Tab öffnen','Open in a new tab'),
+ privacy:L('Без регистрации. Прогресс сохраняется только в этом браузере.','Без реєстрації. Прогрес зберігається лише в цьому браузері.','Ohne Registrierung. Der Fortschritt bleibt in diesem Browser.','No sign-up. Progress stays in this browser.'),
+ memory:L('Браузер не разрешил сохранять прогресс. После закрытия страницы он пропадёт.','Браузер не дозволив зберігати прогрес. Після закриття сторінки він зникне.','Der Browser erlaubt kein Speichern. Beim Schließen der Seite geht der Fortschritt verloren.','The browser blocked saving. Progress will be lost when you close this page.'),
+ gamesDone:L('Игры пройдены','Ігри пройдено','Spiele gelöst','Games cleared'),
+ reset:L('Сбросить прогресс','Скинути прогрес','Fortschritt zurücksetzen','Reset progress'),
+ confirm:L('Удалить прогресс только в этом браузере?','Видалити прогрес лише в цьому браузері?','Fortschritt nur in diesem Browser löschen?','Delete progress only in this browser?'),
+};
+const arrows = {up:'↑',right:'→',down:'↓',left:'←'};
+
+Object.assign(ui, {
+ studio:L("Мастерская","Майстерня","Werkstatt","Workshop"),
+ rescue:L("Спаси робота","Врятуй робота","Rette den Roboter","Rescue the robot"),
+ studioIntro:L("Собери маршрут, запусти его и посмотри, что изменилось. Потом сделай свою карту.","Склади маршрут, запусти його й подивися, що змінилося. Потім створи свою карту.","Baue eine Route, starte sie und beobachte, was sich ändert. Erstelle danach deine eigene Karte.","Build a route, run it and see what changes. Then make your own map."),
+ mission1:L("1. Первый маршрут","1. Перший маршрут","1. Erste Route","1. First route"),
+ mission2:L("2. Заряди станцию","2. Заряди станцію","2. Lade die Station","2. Power the station"),
+ editor:L("Моя карта","Моя карта","Meine Karte","My map"),
+ editIntro:L("Выбери инструмент и нажми клетку. Проверь, можно ли добраться до выхода.","Обери інструмент і натисни клітинку. Перевір, чи можна дістатися до виходу.","Wähle ein Werkzeug und dann ein Feld. Prüfe, ob der Ausgang erreichbar ist.","Choose a tool, then a tile. Check that the exit is reachable."),
+ mission1goal:L("Доведи робота до флага. Попробуй одну стрелку и нажми «Шаг».","Доведи робота до прапорця. Спробуй одну стрілку й натисни «Крок».","Bring den Roboter zur Flagge. Wähle einen Pfeil und drücke «Schritt».","Get to the flag. Try one arrow and press Step."),
+ mission2goal:L("Собери обе батареи и только потом веди робота к флагу.","Збери обидві батареї, а тоді веди робота до прапорця.","Sammle beide Batterien und fahre dann zur Flagge.","Collect both batteries before you head to the flag."),
+ editorGoal:L("Карта начинается с шаблона. Поменяй стену, старт или флаг, затем проверь свой маршрут.","Карта починається із шаблону. Зміни стіну, старт або прапорець, а тоді перевір маршрут.","Beginne mit einer Vorlage. Versetze eine Wand, den Start oder die Flagge und teste deine Route.","Start with a template. Change a wall, the start or the flag, then test your route."),
+ step:L("Шаг","Крок","Schritt","Step"),
+ rewind:L("На старт","На старт","Zum Start","Back to start"),
+ ahead:L("Следующая команда: {n}.","Наступна команда: {n}.","Nächster Befehl: {n}.","Next command: {n}."),
+ empty:L("Пол","Підлога","Boden","Floor"),
+ wall:L("Стена","Стіна","Wand","Wall"),
+ startTile:L("Старт","Старт","Start","Start"),
+ flag:L("Флаг","Прапорець","Flagge","Flag"),
+ battery:L("Батарея","Батарея","Batterie","Battery"),
+ bot:L("Робот","Робот","Roboter","Robot"),
+ tile:L("Ряд {r}, клетка {c}: {what}","Ряд {r}, клітинка {c}: {what}","Zeile {r}, Feld {c}: {what}","Row {r}, tile {c}: {what}"),
+ toolsEdit:L("Инструменты карты","Інструменти карти","Kartenwerkzeuge","Map tools"),
+ theme:L("Оформление","Оформлення","Design","Theme"),
+ night:L("Ночная станция","Нічна станція","Nachtstation","Night station"),
+ forest:L("Лесная база","Лісова база","Waldbasis","Forest base"),
+ locked:L("Флаг пока не засчитан: нужны все батареи.","Прапорець ще не зараховано: потрібні всі батареї.","Die Flagge zählt erst, wenn alle Batterien da sind.","The flag only counts after you collect all batteries."),
+ hit:L("Команда №{n} ведёт в стену или за край поля. Исправь маршрут.","Команда №{n} веде в стіну або за край поля. Виправ маршрут.","Befehl {n} führt gegen eine Wand oder über den Rand. Passe die Route an.","Command {n} hits a wall or the edge. Fix your route."),
+ victory:L("Получилось! Робот добрался до флага.","Вийшло! Робот дістався прапорця.","Geschafft! Der Roboter hat die Flagge erreicht.","You did it! The robot reached the flag."),
+ hintButton:L("Показать подсказку {n}/3","Показати підказку {n}/3","Tipp {n}/3 zeigen","Show hint {n}/3"),
+ hintOne:L("Где сейчас робот и какой его следующий безопасный шаг?","Де зараз робот і який його наступний безпечний крок?","Wo ist der Roboter, und welcher Schritt wäre als Nächstes sicher?","Where is the robot, and what is a safe next step?"),
+ hintTwo:L("Считай по клеткам. Одна стрелка перемещает робота ровно на одну клетку. В миссии с батареями следи за счётчиком.","Рахуй клітинки. Одна стрілка пересуває робота рівно на одну клітинку. У місії з батареями стеж за лічильником.","Zähle Felder. Jeder Pfeil bewegt den Roboter genau ein Feld. Bei der Batteriemission hilft der Zähler.","Count the tiles. Each arrow moves the robot one tile. In the battery mission, watch the counter."),
+ hintThree:L("Первые шаги от старта: {moves}. Дальше придумай сам.","Перші кроки від старту: {moves}. Решту придумай самостійно.","Erste Schritte vom Start: {moves}. Plane den Rest selbst.","First steps from the start: {moves}. Work out the rest yourself."),
+ hintNone:L("Маршрута пока нет: передвинь стену, старт или флаг.","Маршруту поки немає: пересунь стіну, старт або прапорець.","Noch gibt es keine Route. Versetze eine Wand, den Start oder die Flagge.","There is no route yet. Move a wall, the start or the flag."),
+ exportMap:L("Скачать проект","Завантажити проєкт","Projekt herunterladen","Download project"),
+ importMap:L("Открыть файл проекта","Відкрити файл проєкту","Projektdatei öffnen","Open project file"),
+ importOK:L("Проект открыт в редакторе.","Проєкт відкрито в редакторі.","Das Projekt ist im Editor geöffnet.","Project opened in the editor."),
+ importBad:L("Файл не похож на проект Школы кода. Карта не изменена.","Файл не схожий на проєкт Школи коду. Карту не змінено.","Die Datei ist kein gültiges Code-Schule-Projekt. Die Karte bleibt unverändert.","This file is not a valid Code School project. The map was not changed."),
+ importConfirm:L("Открыть файл вместо текущей карты? Сначала можно скачать свою копию.","Відкрити файл замість поточної карти? Спершу можна завантажити свою копію.","Die aktuelle Karte durch die Datei ersetzen? Du kannst zuerst eine Kopie herunterladen.","Replace the current map with this file? Download a copy first if you want to keep it."),
+ protected:L("Старт и флаг можно только передвинуть другим инструментом.","Старт і прапорець можна лише пересунути іншим інструментом.","Start und Flagge lassen sich nur mit dem passenden Werkzeug versetzen.","Use the matching tool to move the start or flag."),
+ testMap:L("Проверить связность","Перевірити шлях","Route prüfen","Check for a route"),
+ mapValid:L("На карте есть рабочий маршрут.","На карті є робочий маршрут.","Auf der Karte gibt es eine mögliche Route.","This map has a possible route."),
+ charged:L("Батареи: {n}/{total}","Батареї: {n}/{total}","Batterien: {n}/{total}","Batteries: {n}/{total}"),
+ undoTile:L("Отменить правку карты","Скасувати зміну карти","Kartenänderung rückgängig","Undo map edit"),
+ resetAll:L("Удалить локальный прогресс и карту в этом браузере? Перед этим можешь скачать проект.","Видалити локальний прогрес і карту в цьому браузері? Спершу можна завантажити проєкт.","Lokalen Fortschritt und Karte löschen? Du kannst vorher das Projekt herunterladen.","Delete local progress and map in this browser? You can download the project first."),
+ selfCheck:L("После миссии: сможешь изменить один шаг и заранее сказать, что случится?","Після місії: можеш змінити один крок і наперед сказати, що станеться?","Nach der Mission: Kannst du einen Schritt ändern und das Ergebnis vorhersagen?","After the mission: can you change one step and predict what will happen?"),
+ debugAi:L("Проверь совет ИИ","Перевір пораду ШІ","Prüfe den KI-Tipp","Test the AI tip"),
+ aiClaim:L("Пример совета ИИ: «Иди прямо к флагу, батареи брать не нужно». Проверь это на карте, а не на словах.","Приклад поради ШІ: «Іди прямо до прапорця, батареї брати не треба». Перевір це на карті, а не на словах.","Beispiel eines KI-Tipps: «Fahr direkt zur Flagge. Batterien brauchst du nicht.» Prüfe das auf der Karte.","Example AI tip: “Go straight to the flag. You don’t need the batteries.” Test the claim on the map."),
+ changeRoute:L("Изменить команду","Змінити команду","Befehl ändern","Change command"),
+ pickNew:L("Выбери новую стрелку для команды №{n}.","Обери нову стрілку для команди №{n}.","Wähle einen neuen Pfeil für Befehl {n}.","Choose a new arrow for command {n}."),
+ guide:L("Уроки по ходу игры","Уроки під час гри","Lernen beim Spielen","Learn as you play"),
+});
+ui.studioShort=L('Робот ещё не у флага. Добавь или измени команды.','Робот ще не біля прапорця. Додай або зміни команди.','Der Roboter ist noch nicht an der Flagge. Ergänze oder ändere Befehle.','The robot is not at the flag yet. Add or change commands.');
+ui.studioProgress=L('Миссии мастерской','Місії майстерні','Werkstatt-Missionen','Workshop missions');
+
+const studioWidth=5, studioHeight=4, maxCommands=40;
+const studioTiles=Array.from({length:studioWidth*studioHeight},(_,i)=>i);
+const studioModes=['mission1','mission2','editor'];
+const studioBase={start:16,goal:13,walls:[11,12,14,19],energy:[],theme:'night'};
+const studioPower={start:15,goal:4,walls:[6,8,13,16,18],energy:[11,7],theme:'forest'};
+const studioSeeds={mission1:studioBase,mission2:studioPower};
+const studioDeltas={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
+function studioClone(x){return JSON.parse(JSON.stringify(x));}
+function studioMove(map,pos,dir){
+ const [dx,dy]=studioDeltas[dir];
+ const x=pos%studioWidth+dx, y=Math.floor(pos/studioWidth)+dy;
+ const next=y*studioWidth+x;
+ return x>=0&&x<studioWidth&&y>=0&&y<studioHeight&&!map.walls.includes(next)?next:null;
+}
+function studioTrace(map,route){
+ let pos=map.start, hit=null;
+ const picked=[], trail=[pos];
+ for(let i=0;i<route.length;i++){
+  const target=studioMove(map,pos,route[i]);
+  if(target===null){hit=i;break;}
+  pos=target;trail.push(pos);
+  if(map.energy.includes(pos)&&!picked.includes(pos))picked.push(pos);
+ }
+ return {pos,hit,picked,trail,reached:hit===null&&pos===map.goal&&picked.length===map.energy.length};
+}
+// Small state space: 20 tiles, no more than two battery flags.
+function studioPath(map){
+ const queue=[[map.start,0,[]]], visited=new Set([map.start+':0']), full=(1<<map.energy.length)-1;
+ for(let i=0;i<queue.length;i++){
+  const [pos,moves,path]=queue[i];
+  if(pos===map.goal&&moves===full)return path;
+  for(const dir of Object.keys(studioDeltas)){
+   const next=studioMove(map,pos,dir);
+   if(next===null)continue;
+   const bit=map.energy.indexOf(next), nextMask=bit<0?moves:moves|(1<<bit), key=next+':'+nextMask;
+   if(!visited.has(key)){visited.add(key);queue.push([next,nextMask,[...path,dir]]);}
+  }
+ }
+ return null;
+}
+function studioRoute(raw){
+ return Array.isArray(raw)&&raw.length<=maxCommands&&raw.every(d=>typeof d==='string'&&Object.hasOwn(studioDeltas,d))?[...raw]:null;
+}
+function studioMap(raw){
+ if(!raw||!studioTiles.includes(raw.start)||!studioTiles.includes(raw.goal)||raw.start===raw.goal||!['forest','night'].includes(raw.theme))return null;
+ if(!Array.isArray(raw.walls)||!Array.isArray(raw.energy)||raw.walls.length>18||raw.energy.length>2)return null;
+ const all=[raw.start,raw.goal,...raw.walls,...raw.energy];
+ if(!all.every(i=>studioTiles.includes(i))||new Set(all).size!==all.length)return null;
+ return {start:raw.start,goal:raw.goal,walls:[...raw.walls],energy:[...raw.energy],theme:raw.theme};
+}
+function studioState(raw){
+ return {mode:studioModes.includes(raw?.mode)?raw.mode:'mission1',
+  map:studioMap(raw?.map)||studioClone(studioBase),
+  routes:Object.fromEntries(studioModes.map(k=>[k,studioRoute(raw?.routes?.[k])||[]])),
+  done:studioModes.slice(0,2).filter(k=>Array.isArray(raw?.done)&&raw.done.includes(k))};
+}
+function createStudio({get,save,render,t,act,esc,app}){
+ let tool='wall', hints=0, limit=0, feedback=null, undo=[], slot=null, pending=false;
+ let token=0;
+ const S=get;
+ const map=()=>studioSeeds[S().mode]||S().map;
+ const route=()=>S().routes[S().mode];
+ const f=(key,args={})=>t(key).replace(/\{([a-z]+)\}/g,(_,x)=>args[x]??'');
+ function reset(){limit=0;feedback=null;slot=null;}
+ function resetAll(){reset();hints=0;undo=[];tool='wall';++token;pending=false;}
+ function say(k,params={},kind='try'){feedback={k,params,kind};}
+ function feedbackText(){return feedback?esc(f(feedback.k,feedback.params)):'';}
+ const symbol={empty:'',wall:'▧',startTile:'◉',flag:'🚩',battery:'🔋',bot:'🤖'};
+ function board(data,trace,isEditor){
+  return '<div class="studio-board '+data.theme+'" role="group" aria-label="'+esc(t('board'))+'">'+studioTiles.map(i=>{
+   const what=data.walls.includes(i)?'wall':i===data.start?'startTile':i===data.goal?'flag':data.energy.includes(i)&&!trace.picked.includes(i)?'battery':'empty';
+   const bot=trace.pos===i, klass='studio-cell tile-'+what+(bot?' has-bot':'')+(!bot&&trace.trail.length>1&&trace.trail.includes(i)?' on-route':'');
+   const label=f('tile',{r:Math.floor(i/studioWidth)+1,c:i%studioWidth+1,what:(bot?t('bot')+' · ':'')+t(what)});
+   const content='<span aria-hidden="true">'+(bot?symbol.bot:symbol[what])+'</span>';
+   return isEditor?'<button type="button" id="s-cell-'+i+'" data-action="s-cell-'+i+'" class="'+klass+'" aria-label="'+esc(label)+'">'+content+'</button>':'<div class="'+klass+'" role="img" aria-label="'+esc(label)+'">'+content+'</div>';
+  }).join('')+'</div>';
+ }
+ function editorControls(data){
+  return '<div class="editor-tools"><div class="meta">'+t('toolsEdit')+'</div><div class="row">'+['wall','empty','startTile','flag','battery'].map(x=>act('s-tool-'+x,t(x),'quiet','aria-pressed="'+(tool===x)+'"')).join('')+'</div><label for="s-theme" class="meta flow">'+t('theme')+'</label><select id="s-theme">'+['night','forest'].map(s=>'<option value="'+s+'" '+(data.theme===s?'selected':'')+'>'+esc(t(s))+'</option>').join('')+'</select></div>';
+ }
+ function renderStudio(){
+  const mode=S().mode, isEditor=mode==='editor', data=map(), r=route(), trace=studioTrace(data,r.slice(0,limit)), hintPath=hints===3?studioPath(data):null;
+  let attr=n=>n?'':'disabled';
+  return '<section class="studio-hero"><div class="eyebrow">'+t('studio')+'</div><h1>'+t('rescue')+'</h1><p>'+t('studioIntro')+'</p></section>'+
+   '<div class="row studio-modes">'+studioModes.map(x=>act('s-mode-'+x,t(x)+(S().done.includes(x)?' ✓':''),'quiet','aria-pressed="'+(x===mode)+'"')).join('')+'</div>'+
+   '<div class="studio-layout"><section class="panel studio-play"><h2>'+t(mode)+'</h2><p>'+t(isEditor?'editorGoal':mode+'goal')+'</p>'+
+   (isEditor?'<p class="meta">'+t('editIntro')+'</p>'+editorControls(data):'')+
+   board(data,trace,isEditor)+
+   (data.energy.length?'<p class="meta" id="s-energy">'+esc(f('charged',{n:trace.picked.length,total:data.energy.length}))+'</p>':'')+
+   (isEditor?'<div class="row flow">'+act('s-mapcheck',t('testMap'))+act('s-tileundo',t('undoTile'),'quiet',attr(undo.length))+'</div>':'')+
+   '</section><section class="panel studio-commands"><h2>'+t('route')+'</h2><div class="studio-queue">'+(r.length?r.map((d,j)=>act('s-pick-'+j,' '+arrows[d]+' '+(j+1),'quiet cmd'+(trace.hit===j?' badcmd':''),'aria-label="'+esc(t('changeRoute')+' '+(j+1)+': '+t(d))+'" aria-pressed="'+(slot===j)+'"')).join(''):'<span class="meta">'+t('noCmd')+'</span>')+'</div>'+
+   (slot===null?'':'<p class="meta">'+esc(f('pickNew',{n:slot+1}))+'</p>')+
+   '<div class="row pad flow">'+Object.keys(arrows).map(d=>act('s-dir-'+d,arrows[d],'quiet','aria-label="'+esc(t(d))+'" '+attr(r.length<maxCommands||slot!==null))).join('')+'</div><div class="row flow">'+
+   act('s-step',t('step'),'quiet',attr(limit<r.length&&trace.hit===null))+act('s-run',t('run'),'action',attr(r.length))+act('s-rewind',t('rewind'),'quiet',attr(limit))+act('s-undo',t('undo'),'quiet',attr(r.length))+act('s-clear',t('clear'),'quiet',attr(r.length))+'</div>'+
+   '<p class="feedback '+(feedback?.kind||'')+'" id="s-status" role="status">'+feedbackText()+'</p>'+
+   (feedback?.k==='victory'?'<p class="meta">'+t('selfCheck')+'</p>'+(mode==='editor'?'':act('s-next',t(mode==='mission1'?'mission2':'editor'),'action')):'')+
+   (hints<3?act('s-hint',f('hintButton',{n:hints+1})):'')+
+   (hints?'<ol class="hint-list"><li>'+t('hintOne')+'</li>'+(hints>=2?'<li>'+t('hintTwo')+'</li>':'')+(hints===3?'<li>'+esc(hintPath?f('hintThree',{moves:hintPath.slice(0,2).map(x=>arrows[x]).join(' ')}):t('hintNone'))+'</li>':'')+'</ol>':'')+
+   (mode==='mission2'?'<div class="studio-note"><strong>'+t('debugAi')+'</strong><p>'+t('aiClaim')+'</p></div>':'')+
+   (isEditor?'<div class="row flow">'+act('s-export',t('exportMap'),'action')+act('s-import',t('importMap'),'quiet',attr(!pending))+'<input id="s-file" type="file" accept=".json,application/json" hidden></div>':'')+
+   '</section></div><div class="row">'+act('s-learn',t('guide'))+'</div>';
+ }
+ function run(n){
+  limit=n;
+  const r=route(), tr=studioTrace(map(),r.slice(0,n));
+  if(tr.hit!==null)say('hit',{n:tr.hit+1});
+  else if(n<r.length)say('ahead',{n:n+1},'');
+  else if(tr.reached){
+   if(S().mode!=='editor'&&!S().done.includes(S().mode)){S().done.push(S().mode);save();}
+   say('victory',{},'success');
+  }else if(tr.pos===map().goal)say('locked');
+  else say('studioShort');
+ }
+ function animateEdit(i){
+  const before=map(), next=studioClone(before), s=next.start, g=next.goal;
+  if(i===s||i===g){if((tool==='startTile'&&i===s)||(tool==='flag'&&i===g))return;say('protected');return;}
+  const already=next.walls.includes(i), powered=next.energy.includes(i);
+  next.walls=next.walls.filter(x=>x!==i);
+  next.energy=next.energy.filter(x=>x!==i);
+  if(tool==='wall'&&!already)next.walls.push(i);
+  if(tool==='battery'&&!powered){if(next.energy.length===2)next.energy.shift();next.energy.push(i);}
+  if(tool==='startTile')next.start=i;
+  if(tool==='flag')next.goal=i;
+  if(JSON.stringify(next)===JSON.stringify(before))return;
+  undo.push(studioClone(before)); if(undo.length>30)undo.shift();
+  S().map=next;reset();save();
+ }
+ async function importFile(input){
+  const file=input.files?.[0], marker=++token;
+  input.value='';
+  if(!file||S().mode!=='editor')return;
+  pending=true;
+  try {
+   if(file.size>32768)throw new Error('size');
+   const raw=JSON.parse(await file.text());
+   if(marker!==token||S().mode!=='editor')return;
+   const m=studioMap(raw?.map), r=studioRoute(raw?.route);
+   if(raw?.format!=='code-school-project'||raw?.version!==1||!m||!r)throw new Error('invalid');
+   if(!window.confirm(t('importConfirm')))return;
+   S().map=m;S().routes.editor=r;undo=[];hints=0;
+   reset();save();say('importOK',{},'success');
+  }catch {if(marker===token&&S().mode==='editor')say('importBad');}
+  finally {if(marker===token){pending=false;render('s-import');}}
+ }
+ function chooseTheme(value){
+  if(S().mode!=='editor'||!['night','forest'].includes(value)||map().theme===value)return;
+  undo.push(studioClone(map()));if(undo.length>30)undo.shift();
+  S().map.theme=value;save();render('s-theme');
+ }
+ function exportMap(){
+  const json=JSON.stringify({format:'code-school-project',version:1,map:S().map,route:S().routes.editor},null,2);
+  const object=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  const a=document.createElement('a');a.download='code-school-map.json';a.href=object;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(object),1000);
+ }
+ function click(a){
+  const mode=S().mode,r=route();
+  if(a==='s-next'||(a.startsWith('s-mode-')&&studioModes.includes(a.slice(7)))){
+   S().mode=a==='s-next'?(mode==='mission1'?'mission2':'editor'):a.slice(7);hints=0;reset();++token;pending=false;save();
+  }else if(a.startsWith('s-dir-')&&Object.hasOwn(studioDeltas,a.slice(6))){
+   if(slot!==null){r[slot]=a.slice(6);reset();save();}
+   else if(r.length<maxCommands){r.push(a.slice(6));reset();save();}
+  }else if(a.startsWith('s-pick-')){
+   const i=Number(a.slice(7));if(Number.isInteger(i)&&i>=0&&i<r.length)slot=slot===i?null:i;
+  }else if(a==='s-step'&&limit<r.length){slot=null;run(limit+1);}
+  else if(a==='s-run'&&r.length){slot=null;run(r.length);}
+  else if(a==='s-rewind')reset();
+  else if(a==='s-clear'||a==='s-undo'){if(a==='s-clear')r.length=0;else r.pop();reset();save();}
+  else if(a==='s-hint')hints=Math.min(3,hints+1);
+  else if(mode==='editor'){
+   if(a.startsWith('s-tool-'))tool=a.slice(7);
+   if(a.startsWith('s-cell-')&&studioTiles.includes(Number(a.slice(7))))animateEdit(Number(a.slice(7)));
+   if(a==='s-tileundo'&&undo.length){S().map=undo.pop();reset();save();}
+   if(a==='s-mapcheck'){if(studioPath(map()))say('mapValid',{},'success');else say('hintNone');}
+   if(a==='s-export'){exportMap();return;}
+   if(a==='s-import'){app.querySelector('#s-file').click();return;}
+  }
+  const focus=a==='s-next'?'s-mode-'+S().mode:a==='s-hint'&&hints===3?'s-run':a;
+  render(focus);
+ }
+ return {render:renderStudio,click,importFile,chooseTheme,resetAll,leave:()=>{++token;pending=false;}};
+}
+
+(() => {
+'use strict';
+const key='code-school.v2';
+const app=document.getElementById('app');
+const blank=()=>({lang:'ru',lessons:[],games:[],studio:studioState()});
+let data=blank(), canSave=true, page='studio', displayQuiz=null, stage=0, program=[], result='', spot=null, frame=false;
+try {
+ const saved=JSON.parse(localStorage.getItem(key)??localStorage.getItem('code-school.v1'));
+ if (saved && typeof saved==='object') {
+  data.studio=studioState(saved.studio);
+  if (LANGS.includes(saved.lang)) data.lang=saved.lang;
+  if (Array.isArray(saved.lessons)) data.lessons=lessons.filter(l=>saved.lessons.includes(l[0])).map(l=>l[0]);
+  if (Array.isArray(saved.games)) data.games=maps.filter(m=>saved.games.includes(m[0])).map(m=>m[0]);
+ }
+} catch (error) { if (!(error instanceof SyntaxError)) canSave=false; }
+function save() {
+ try { localStorage.setItem(key,JSON.stringify(data)); }
+ catch { canSave=false; }
+}
+const tr=v=>typeof v==='string'?v:v[data.lang];
+const t=k=>tr(ui[k]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const act=(id,label,kind='quiet',attrs='')=>'<button type="button" id="'+id+'" data-action="'+id+'" class="'+kind+'" '+attrs+'>'+esc(label)+'</button>';
+const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+const index=()=>lessons.findIndex(l=>l[0]===page);
+const ids=['studio','home','arcade','resources','progress'];
+const workshop=createStudio({get:()=>data.studio,save,render,t,act,esc,app});
+const opt={ru:'Русский',uk:'Українська',de:'Deutsch',en:'English'};
+function header() {
+ const nav=index()>=0?'home':page;
+ return '<a class="skip" href="#main">'+t('skip')+'</a><header><div class="shell"><div class="brand"><span class="logo" aria-hidden="true">&lt;/&gt;</span>'+t('name')+'</div><nav aria-label="'+esc(t('nav'))+'">'+ids.map(id=>act(id,t(id),'quiet',nav===id?'aria-current="page"':'')).join('')+'</nav><label class="lang" for="locale">'+t('lang')+' <select id="locale">'+LANGS.map(x=>'<option value="'+x+'" lang="'+x+'" '+(data.lang===x?'selected':'')+'>'+opt[x]+'</option>').join('')+'</select></label></div></header>';
+}
+function renderHome() {
+ const next=lessons.find(l=>!data.lessons.includes(l[0]))?.[0] || lessons[0][0];
+ return '<section class="hero"><div><div class="eyebrow">'+t('badge')+'</div><h1>'+t('hero')+'</h1><p>'+t('intro')+'</p>'+act('go-'+next,t(data.lessons.length&&data.lessons.length<lessons.length?'resume':'start'),'action')+'</div><div class="sample" aria-hidden="true">01 <span>&nbsp; learn();</span><br>02 <span>&nbsp; tryIt();</span><br>03 <span>&nbsp; tryAgain();</span><br>04 <span>&nbsp; ✦</span></div></section><h2>'+t('course')+'</h2><div class="grid">'+lessons.map((l,i)=>'<button type="button" id="card-'+l[0]+'" data-action="go-'+l[0]+'" class="card"><span class="glyph" aria-hidden="true">'+l[1]+'</span><span class="meta">'+t('lesson')+' '+(i+1)+(data.lessons.includes(l[0])?' · '+t('done'):'')+'</span><strong>'+esc(tr(l[2]))+'</strong></button>').join('')+'</div>';
+}
+function renderLesson(i) {
+ const l=lessons[i], passed=displayQuiz===l[7], tried=displayQuiz!==null;
+ return act('back',t('back'))+'<p class="meta">'+t('lesson')+' '+(i+1)+' / '+lessons.length+'</p><h1>'+esc(tr(l[2]))+'</h1><div class="panel"><p>'+esc(tr(l[3]))+'</p><pre><code>'+esc(l[4])+'</code></pre></div><div class="panel"><h2>'+t('practice')+'</h2><p>'+esc(tr(l[5]))+'</p><div class="choices">'+l[6].map((a,j)=>act('answer-'+j,tr(a),'quiet','aria-pressed="'+(displayQuiz===j)+'"')).join('')+'</div><div class="feedback '+(passed?'success':'try')+'" role="status">'+(tried?t(passed?'correct':'wrong'):'')+'</div>'+(tried&&!passed?'<p>'+t('hint')+': '+esc(tr(l[8]))+'</p>':'')+(passed?act('next',i===lessons.length-1?t('progress'):t('next'),'action'):'')+'</div>';
+}
+function renderArcade() {
+ const [id,width,height,start,target,wall]=maps[stage];
+ const pos=spot??start;
+ const descriptions={ru:['Робот','Звезда','Стена','Пустая клетка'],uk:['Робот','Зірка','Стіна','Порожня клітинка'],de:['Roboter','Stern','Wand','Leeres Feld'],en:['Robot','Star','Wall','Empty tile']}[data.lang];
+ return '<h1>'+t('playTitle')+'</h1><p>'+t('playIntro')+'</p><div class="row">'+maps.map((m,i)=>act('stage-'+i,t(m[0]),'quiet route-tabs','aria-current="'+(i===stage)+'"')).join('')+'</div><div class="panel game"><div class="board" aria-label="'+esc(t('board'))+'" role="list" style="grid-template-columns:repeat('+width+',1fr)">'+Array.from({length:width*height},(_,i)=>{
+  const block=wall.includes(i), mark=i===pos?'🤖':i===target?'⭐':block?'▪':'';
+  return '<div class="cell '+(block?'wall':i===target?'target':'')+'" role="listitem" aria-label="'+descriptions[i===pos?0:i===target?1:block?2:3]+'"><span aria-hidden="true">'+mark+'</span></div>';
+ }).join('')+'</div><section><h2>'+t('route')+'</h2><div class="queue">'+(program.length?program.map(d=>'<span aria-label="'+t(d)+'">'+arrows[d]+'</span>').join(''):esc(t('noCmd')))+'</div><div class="row pad flow">'+Object.keys(arrows).map(d=>act('move-'+d,arrows[d],'quiet','aria-label="'+t(d)+'" '+(program.length>=32?'disabled':''))).join('')+'</div><div class="row flow">'+act('undo',t('undo'),'quiet',program.length?'':'disabled')+act('clear',t('clear'),'quiet',program.length?'':'disabled')+act('run',t('run'),'action',program.length?'':'disabled')+'</div><p role="status" class="feedback '+(result==='arrived'?'success':'try')+'">'+(result?t(result):'')+'</p></section></div>';
+}
+function renderResources() {
+ const blockly='https://blockly.games/maze?level=0&lang='+data.lang;
+ return '<h1>'+t('tools')+'</h1><p>'+t('ext')+'</p><div class="panel"><h2>Blockly Games</h2><p>'+t('blockly')+'</p><div class="row">'+(!frame?act('embed',t('embed')):'')+link(blockly,t('open'))+'</div>'+(frame?'<p>'+t('frameHelp')+'</p><iframe title="Blockly Games" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="'+esc(blockly)+'"></iframe>':'')+'</div><div class="panel"><h2>Scratch</h2><p>'+t('scratch')+'</p>'+link('https://scratch.mit.edu/ideas',t('open'))+'</div>';
+}
+function renderProgress() {
+ return '<h1>'+t('progress')+'</h1><div class="panel"><p>'+t('done')+': <strong data-testid="lesson-count">'+data.lessons.length+' / '+lessons.length+'</strong></p><progress aria-label="'+t('done')+'" max="'+lessons.length+'" value="'+data.lessons.length+'"></progress><p>'+t('gamesDone')+': <strong data-testid="game-count">'+data.games.length+' / '+maps.length+'</strong></p><p>'+t('studioProgress')+': <strong id="s-done">'+data.studio.done.length+' / 2</strong></p><p>'+t(canSave?'privacy':'memory')+'</p>'+act('reset',t('reset'),'quiet')+'</div>';
+}
+function render(focus) {
+ document.documentElement.lang=data.lang;
+ document.title=t('name');
+ const i=index();
+ app.innerHTML=header()+'<main class="shell" id="main" tabindex="-1">'+(i>=0?renderLesson(i):page==='studio'?workshop.render():page==='arcade'?renderArcade():page==='resources'?renderResources():page==='progress'?renderProgress():renderHome())+'</main><footer><div class="shell">'+t(canSave?'privacy':'memory')+' · v0.2.0</div></footer>';
+ if (focus) { const el=document.getElementById(focus); (el&&!el.disabled?el:document.getElementById('main')).focus({preventScroll:true}); }
+}
+function go(destination) {
+ if(page==='studio'&&destination!=='studio')workshop.leave();
+ page=destination; displayQuiz=null; frame=false; render('main'); window.scrollTo(0,0);
+}
+function run() {
+ const [id,w,h,start,target,walls]=maps[stage];
+ let pos=start, hit=false;
+ for (const step of program) {
+  let x=pos%w, y=Math.floor(pos/w);
+  x+=(step==='right')-(step==='left');
+  y+=(step==='down')-(step==='up');
+  const next=y*w+x;
+  if(x<0||x>=w||y<0||y>=h||walls.includes(next)) {hit=true;break;}
+  pos=next;
+ }
+ spot=pos;
+ result=hit?'blocked':pos===target?'arrived':'short';
+ if(result==='arrived'&&!data.games.includes(id)) {data.games.push(id);save();}
+}
+app.addEventListener('change',e=>{
+ if(e.target.id==='s-file'){void workshop.importFile(e.target);return;}
+ if(e.target.id==='s-theme'){workshop.chooseTheme(e.target.value);return;}
+ if(e.target.id==='locale'&&LANGS.includes(e.target.value)) { data.lang=e.target.value;save();render('locale'); }
+});
+app.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-action]');
+ if(!button) return;
+ const a=button.dataset.action, i=index();
+ if(ids.includes(a)) return go(a);
+ if(a==='s-learn')return go(data.studio.mode==='mission2'?'if':'steps');
+ if(a.startsWith('s-')&&page==='studio')return workshop.click(a);
+ if(a.startsWith('go-')) return go(a.slice(3));
+ if(a==='back') return go('home');
+ if(a==='next'&&i>=0) return go(lessons[i+1]?.[0]||'progress');
+ if(a.startsWith('answer-')&&i>=0){
+  displayQuiz=Number(a.slice(7));
+  const id=lessons[i][0];
+  if(displayQuiz===lessons[i][7]&&!data.lessons.includes(id)){data.lessons.push(id);save();}
+ }
+ if(a.startsWith('stage-')) {stage=Number(a.slice(6));program=[];result='';spot=null;}
+ if(a.startsWith('move-')&&program.length<32){program.push(a.slice(5));result='';spot=null;}
+ if(a==='undo'){program.pop();result='';spot=null;}
+ if(a==='clear'){program=[];result='';spot=null;}
+ if(a==='run') run();
+ if(a==='embed') frame=true;
+ if(a==='reset'&&window.confirm(t('resetAll'))){data={...blank(),lang:data.lang};workshop.resetAll();stage=0;program=[];result='';spot=null;save();}
+ render(button.id);
+});
+render();
+})();
+</script>
+</body>
+</html>
