@@ -27,6 +27,46 @@
 .studio-board .on-route{box-shadow:inset 0 0 0 .2rem #8fc79d}.studio-board .on-route.tile-flag{box-shadow:inset 0 0 0 .2rem #dca75b}
 @media(max-width:480px){.studio-hero h1{font-size:2.05rem}.studio-hero p{font-size:.94rem}.studio-play .studio-board{max-width:16rem}.studio-cell{border-radius:.38rem}.studio-modes{gap:.33rem}.studio-modes button{padding:.45rem .6rem}.studio-layout .panel{padding:.85rem}}
 .code-view{background:#153b2f;color:#f2f9f3;border-radius:.7rem;margin-top:1rem;padding:.75rem 1rem}.code-view h3{font-size:1rem;margin:0}.code-view .meta{color:#cfdfd2}.code-view ol{padding-left:1.8rem;margin-bottom:.1rem}.code-view li{padding:.2rem .45rem}.code-view .bad-code{background:#ffddd1;color:#6b2010;border-radius:.3rem}
+
+/* v0.3.0 learning path */
+.course-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.36fr);gap:1rem;align-items:center;padding:clamp(1rem,4vw,2.7rem);background:linear-gradient(135deg,#15213d,#242057);color:#f6f8ff;border-radius:1.4rem;margin:1rem 0 1.2rem}
+.course-hero h1{color:inherit;line-height:1.08;margin:.45rem 0 .65rem;font-size:clamp(1.65rem,5vw,3rem)}
+.course-hero p{color:#e1e8ff;max-width:52ch}
+.course-hero .eyebrow{color:#b6edff}
+.course-art{text-align:center;font-weight:850;font-size:clamp(1.2rem,3vw,2.5rem);color:#a1e9ff;border:1px solid #8ab8d788;border-radius:1rem;padding:1.1rem .4rem;line-height:1.4}
+.course-art span{display:block;font-size:1.5em;color:#f8e8ad}
+.course-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0 0 1.2rem}
+.course-summary>div{border:1px solid var(--line,#d8def0);border-radius:.9rem;padding:.8rem;display:grid;gap:.25rem}
+.course-summary progress{width:100%}
+.month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:.7rem;margin-bottom:1.5rem}
+.month-card{border:1px solid var(--line,#d8def0);border-radius:1rem;min-width:0;overflow:hidden}
+.month-card>button{width:100%;display:grid;text-align:start;gap:.18rem;background:transparent;border:0;border-radius:0;padding:.75rem;color:inherit;cursor:pointer;min-height:58px}
+.month-card>button[aria-expanded=true]{background:#637cf327}
+.month-card>button:focus-visible{outline-offset:-4px}
+.month-lessons:not([hidden]){display:grid;gap:.3rem;padding:.5rem}
+.month-lessons button{text-align:start;width:100%;min-height:44px}
+.course-lesson{max-width:840px;margin:1.15rem auto 0}
+.course-lesson h1{overflow-wrap:anywhere}
+.course-panel{overflow-wrap:anywhere}
+.course-panel fieldset{border:0;padding:0;margin:0 0 .8rem;min-width:0}
+.course-panel legend{margin:0 0 .65rem}
+.course-options{display:grid;gap:.4rem}
+.course-options label{cursor:pointer;display:flex;gap:.65rem;align-items:center;border:1px solid var(--line,#d8def0);padding:.45rem .65rem;border-radius:.65rem;min-height:44px}
+.course-options label:has(input:checked){background:#637cf327}
+.course-options input{flex:0 0 auto;margin:0}
+.course-panel input[type=text],.course-panel textarea{font:inherit;color:inherit;background:transparent;border:1px solid #7c86ad;border-radius:.45rem;padding:.5rem;max-width:100%}
+.course-panel input[type=text]{width:min(15rem,100%)}
+.course-panel textarea{display:block;width:100%}
+.course-panel summary{cursor:pointer}
+.course-table{overflow:auto}
+.course-table table{border-collapse:collapse;width:100%}
+.course-table td,.course-table th{text-align:start;padding:.4rem;border-bottom:1px solid var(--line,#d8def0)}
+@media(max-width:810px){.month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.course-art{display:none}.course-hero,.month-grid{grid-template-columns:1fr}.course-hero{margin-top:.7rem}.course-panel pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+.project-preview{padding:.8rem 1rem;margin:.85rem 0;border:1px solid #7c86ad;border-radius:.7rem;background:#f3f6ff;color:#1a2438}
+.project-preview[data-theme=dark]{background:#182742;color:#fff}
+.project-preview .meta{color:inherit}.project-preview h3{color:inherit}
+.course-panel input[type=number]{font:inherit;width:5rem;margin:.25rem;padding:.35rem}
 </style>
 </head>
 <body>
@@ -378,16 +418,424 @@ function createStudio({get,save,render,t,act,esc,app}){
  return {render:renderStudio,click,importFile,chooseTheme,resetAll,leave:()=>{++token;pending=false;}};
 }
 
+const weekExtra = `
+JavaScript и Python/JavaScript і Python/JavaScript und Python/JavaScript and Python
+Перенеси вывод числа 3 из JavaScript в Python. / Перенеси виведення числа 3 з JavaScript у Python. / Übertrage die Ausgabe von 3 aus JavaScript nach Python. / Port printing 3 from JavaScript to Python.
+print(3)|console.log(3)|echo(3)
+В Python print выводит значение, стоящее в скобках. / У Python print виводить значення в дужках. / In Python gibt print den Wert in Klammern aus. / In Python, print outputs the value inside parentheses.
+Списки в Python/Списки в Python/Listen in Python/Python lists
+Чему равна длина списка [2, 4, 6]? / Яка довжина списку [2, 4, 6]? / Wie lang ist die Liste [2, 4, 6]? / How long is [2, 4, 6]?
+3|6|12
+len считает элементы, а sum складывает их. / len рахує елементи, sum додає їх. / len zählt Elemente; sum addiert sie. / len counts items; sum adds them.
+Автоматизация и оригинал/Автоматизація й оригінал/Automatisieren ohne Überschreiben/Automate without overwriting
+Скрипт должен очистить список и не испортить исходник. Где записать результат? / Скрипт має очистити список і не зіпсувати оригінал. Куди записати результат? / Ein Skript bereinigt eine Liste, das Original bleibt. Wohin mit dem Ergebnis? / A script cleans a list without damaging the original. Where does the result go?
+В новый файл/У новий файл/In eine neue Datei/In a new file|Поверх исходника/Поверх оригіналу/Über das Original/Over the original|В корзину/У кошик/In den Papierkorb/Into the trash
+Начни с копии и сравни результат с исходными данными. / Почни з копії й порівняй результат з оригіналом. / Beginne mit einer Kopie und vergleiche Ergebnis und Original. / Begin with a copy and compare its result with the original.
+График и вывод/Графік і висновок/Diagramm und Schluss/Chart and conclusion
+За три дня библиотека выдала 4, 7 и 5 книг. В какой день выдали больше всего? / За три дні бібліотека видала 4, 7 і 5 книжок. Коли видала найбільше? / In drei Tagen wurden 4, 7 und 5 Bücher ausgeliehen. Wann am meisten? / A library lent 4, 7 and 5 books on three days. Which day had the most?
+2|3|1
+Можно сравнить три дня; нельзя по ним обещать рост в будущем. / Можна порівняти три дні, але не обіцяти зростання в майбутньому. / Vergleiche die drei Tage, sage aber kein künftiges Wachstum voraus. / Compare the days; do not predict future growth from three values.
+Пределы помощника/Межі помічника/Grenzen des Assistenten/Assistant limits
+Помощник по правилам игры не нашёл правило. Что должен ответить? / Помічник не знайшов правило гри. Що має відповісти? / Der Assistent findet eine Spielregel nicht. Was soll er sagen? / The game-rule assistant cannot find a rule. What should it say?
+Не нашёл правило/Не знайшов правило/Regel nicht gefunden/Rule not found|Придумать правило/Вигадати правило/Eine Regel erfinden/Invent a rule|Сказать «всегда да»/Сказати «завжди так»/Immer ja sagen/Always say yes
+Показывай границу знания вместо уверенной догадки. / Показуй межу знань замість упевненої здогадки. / Zeige die Wissensgrenze statt zu raten. / State the limit instead of guessing with confidence.
+Поиск и ссылка/Пошук і посилання/Suche und Beleg/Search and citation
+Запись R3 сообщает время игры. Что приложить к ответу? / Запис R3 містить час гри. Що додати до відповіді? / Eintrag R3 enthält die Spielzeit. Was gehört zur Antwort? / Record R3 contains the game time. What should the answer include?
+R3|R1|???
+Источник должен содержать именно нужный факт. / Джерело має містити саме потрібний факт. / Die Quelle muss die konkrete Aussage belegen. / The source must contain the exact fact.
+Новые случаи/Нові випадки/Neue Testfälle/New test cases
+Правила проверялись только для вопросов со словом «время». Что добавить? / Правила перевіряли лише на запитаннях зі словом «час». Що додати? / Geprüft wurden nur Fragen mit „Zeit“. Was ergänzt du? / Rules were tested only with the word “time”. What should you add?
+Перефразирование и неизвестный вопрос/Перефразування й невідоме питання/Umformulierung und unbekannte Frage/A paraphrase and an unknown question|Тот же вопрос/Те саме питання/Dieselbe Frage/The same question|Название файла/Назву файлу/Dateiname/Filename
+Тесты должны включать новое выражение и случай без подходящего ответа. / Тести мають містити новий вислів і випадок без відповіді. / Teste andere Formulierungen und einen Fall ohne Antwort. / Test a different wording and a case without an answer.
+Оговорки и исправления/Застереження й виправлення/Korrektur und Grenzen/Correction and limits
+Исправил ответ R3, но один старый тест сломался. Что сделать перед выпуском? / Виправив відповідь R3, але один старий тест зламався. Що зробити перед випуском? / R3 korrigiert, ein alter Test bricht. Was vor dem Release? / You fixed R3, but an old test broke. What should you do before release?
+Разобрать старый и новый тесты/Розібрати старий і новий тести/Alten und neuen Test prüfen/Investigate the old and new tests|Скрыть старый тест/Приховати старий тест/Alten Test verbergen/Hide the old test|Сменить заголовок/Змінити заголовок/Titel austauschen/Change the title
+Исправление не должно незаметно ломать прежние случаи. / Виправлення не має непомітно ламати попередні випадки. / Eine Korrektur darf alte Fälle nicht unbemerkt beschädigen. / A correction should not silently break existing cases.
+Раскадровка и роли/Розкадрування й ролі/Storyboard und Rollen/Storyboard and roles
+Нужно разделить работу над игрой между двумя участниками. Что согласовать раньше деталей? / Треба поділити роботу над грою між двома учасниками. Що узгодити до деталей? / Zwei Personen teilen sich ein Spielprojekt. Was klären sie zuerst? / Two people are splitting a game project. What should they agree first?
+Экраны, роли и переходы/Екрани, ролі й переходи/Bildschirme, Rollen und Übergänge/Screens, roles and transitions|Только фон/Лише тло/Nur den Hintergrund/Only the background|Число эмодзи/Число емодзі/Anzahl Emojis/Number of emojis
+Рисунок экранов и переходов уменьшает число несовместимых решений. / Схема екранів і переходів зменшує кількість несумісних рішень. / Ein Plan der Übergänge vermeidet unpassende Teile. / A screen and transition sketch helps avoid incompatible parts.
+Совместимые части/Сумісні частини/Kompatible Teile/Compatible parts
+Один модуль отправляет {"points":3}, другой ждёт score. Что согласовать? / Один модуль передає {"points":3}, інший чекає score. Що узгодити? / Ein Modul sendet {"points":3}, das andere erwartet score. Was klären? / One part sends {"points":3}, another expects score. What should you agree?
+Единое имя поля/Єдина назва поля/Einen Feldnamen/One common field name|Две картинки/Дві картинки/Zwei Bilder/Two images|Цвет текста/Колір тексту/Textfarbe/Text colour
+Перед сборкой договорись о формате входа и выхода. / До збірки домовтеся про формат входу й виходу. / Vor der Integration das Ein- und Ausgabeformat klären. / Agree the input and output format before integration.
+Сценарий пользователя/Сценарій користувача/Nutzerablauf/User scenario
+Все экраны открываются по отдельности. Какой тест нужен сверх этого? / Усі екрани відкриваються окремо. Який тест потрібен додатково? / Alle Ansichten öffnen einzeln. Welcher zusätzliche Test fehlt? / Every screen opens alone. What extra test is needed?
+Пройти от старта до результата/Пройти від старту до результату/Vom Start zum Ergebnis gehen/Go from start to result|Перекрасить фон/Перефарбувати тло/Hintergrund färben/Recolour the background|Закрыть сайт/Закрити сайт/Website schliessen/Close the website
+Пользователь проверяет весь путь, включая переходы. / Користувач перевіряє весь шлях і переходи. / Nutzer prüfen den ganzen Weg mit Übergängen. / A user tests the complete flow, including transitions.
+Выпуск и ретроспектива/Випуск і ретроспектива/Release und Rückblick/Release and retrospective
+После выпуска нашёлся один баг. Что полезно записать для следующей версии? / Після випуску знайшлася помилка. Що записати для наступної версії? / Nach dem Release findest du einen Fehler. Was notierst du? / You found a bug after release. What should you record?
+Версию, шаги, результат и следующее действие/Версію, кроки, результат і наступну дію/Version, Schritte, Ergebnis und nächster Schritt/Version, steps, result and next action|Имя игрока/Ім’я гравця/Spielername/Player name|Только цвет/Лише колір/Nur die Farbe/Only the colour
+Оставь запись, которую сможет повторить другой человек. / Залиш запис, за яким інша людина повторить перевірку. / Die Notiz soll anderen beim Nachstellen helfen. / Leave a record another person can reproduce.
+История проекта/Історія проєкту/Projektgeschichte/Project story
+Что показывает рост навыка в портфолио? / Що показує розвиток навички в портфоліо? / Was zeigt den Lernfortschritt im Portfolio? / What shows skill growth in a portfolio?
+До и после с объяснением/До й після з поясненням/Vorher und nachher mit Erklärung/Before and after with a reason|Только логотип/Лише логотип/Nur das Logo/Only the logo|Чужой файл без ссылки/Чужий файл без посилання/Fremde Datei ohne Quelle/Someone else’s file without a source
+Сохрани старый вариант и покажи, что изменилось и зачем. / Збережи старий варіант і поясни, що та навіщо змінилося. / Bewahre die alte Version und erkläre die Änderung. / Keep the old version and explain the change.
+Приватность и авторство/Приватність і авторство/Privatsphäre und Urheberschaft/Privacy and attribution
+В проекте остались имя игрока и чужая картинка без разрешения. Как подготовиться к показу? / У проєкті ім’я гравця й чуже зображення без дозволу. Як підготувати показ? / Ein Spielername und ein fremdes Bild ohne Erlaubnis sind im Projekt. Was vor der Demo? / A player’s name and someone else’s unlicensed image are in the project. Before the demo?
+Убрать имя и заменить картинку/Прибрати ім’я й замінити зображення/Namen entfernen und Bild ersetzen/Remove the name and replace the image|Выложить как есть/Викласти як є/So hochladen/Upload as is|Сменить шрифт/Змінити шрифт/Schrift ändern/Change the font
+Для публичного примера используй вымышленные данные и свои или разрешённые материалы. / Для відкритого прикладу використовуй вигадані дані й дозволені матеріали. / Nutze fiktive Daten und berechtigte Materialien. / Use fictional data and your own or permitted materials.
+Новая задача/Нове завдання/Neue Aufgabe/New problem
+Робот теперь должен посетить две цели в любом порядке. Что сделать вначале? / Робот тепер має відвідати дві цілі в довільному порядку. З чого почати? / Der Roboter soll zwei Ziele in beliebiger Reihenfolge besuchen. Was zuerst? / The robot must visit two goals in any order. What first?
+Описать два успешных и один неуспешный случай/Описати два успішні й один неуспішний випадок/Zwei Erfolgsfälle und einen Fehlerfall beschreiben/Describe two successes and one failure|Скопировать прежний маршрут/Скопіювати попередній маршрут/Alte Route kopieren/Copy the previous route|Снять проверку/Вимкнути перевірку/Prüfung abschalten/Disable checks
+Сначала уточни новое правило, затем напиши или измени решение. / Спершу уточни нове правило, тоді зміни рішення. / Kläre zuerst die neue Regel, ändere dann die Lösung. / Clarify the new rule first, then change the solution.
+Демо-день и следующий шаг/Демо-день і наступний крок/Demo-Tag und nächster Schritt/Demo day and next step
+После демо выбери следующий учебный шаг, который можно проверить. / Після демо обери перевірний наступний крок. / Wähle nach der Demo einen überprüfbaren nächsten Lernschritt. / After the demo, choose a testable next learning step.
+Добавить клавиатурный тест и выполнить его/Додати клавіатурний тест і виконати його/Einen Tastaturtest ergänzen und ausführen/Add and run a keyboard test|Сразу изучить всё/Одразу вивчити все/Sofort alles lernen/Learn everything immediately|Никогда не менять проект/Ніколи не змінювати проєкт/Projekt nie ändern/Never change the project
+Конкретный следующий шаг проще проверить и закончить. / Конкретний наступний крок простіше перевірити й завершити. / Ein konkreter nächster Schritt ist prüfbar und erreichbar. / A concrete next step is easier to test and finish.
+`;
+
+const weekData = (() => {
+const raw = `
+Команды и порядок|Команди й порядок|Befehle und Reihenfolge|Commands and order
+Робот стоит в (0,0). Двигайся вправо. Через две клетки нужно подняться на одну: где окажешься?|Робот стоїть у (0,0). Рухайся праворуч. Через дві клітинки піднімися на одну: де опинишся?|Der Roboter steht bei (0,0). Gehe zwei Felder nach rechts und eines nach oben. Wo landest du?|Start at (0,0). Move two squares right and one up. Where do you land?
+(2,1)|(1,2)|(0,3)
+Вправо меняет x, вверх меняет y. Проверь это в первой миссии.|Праворуч змінює x, вгору змінює y. Перевір у першій місії.|Rechts ändert x, oben ändert y. Probiere es in der ersten Mission.|Right changes x and up changes y. Try it in the first mission.
+
+Батареи и условия|Батареї та умови|Batterien und Bedingungen|Batteries and conditions
+Флаг можно взять только после двух батарей. Робот дошёл с одной. Какой результат должна показать игра?|Прапор можна взяти лише після двох батарей. Робот дістався з однією. Що має показати гра?|Die Flagge zählt erst mit zwei Batterien. Der Roboter kommt mit einer an. Was soll das Spiel melden?|The flag counts only after two batteries. The robot arrives with one. What should the game report?
+Не хватает батареи|Бракує батареї|Eine Batterie fehlt|A battery is missing
+Победа|Перемога|Gewonnen|Victory
+Робот сломался|Робот зламався|Roboter kaputt|Robot broken
+Проверяй оба условия: позицию и счётчик.|Перевір обидві умови: позицію та лічильник.|Prüfe beide Bedingungen: Position und Anzahl.|Check both conditions: position and count.
+
+Отладка маршрута|Налагодження маршруту|Route korrigieren|Debug the route
+Проверочная трасса: шаг 1 свободен; шаг 2 упирается в стену; шаг 3 не выполнен. Где искать первую ошибку?|Траса перевірки: крок 1 вільний; крок 2 упирається в стіну; крок 3 не виконано. Де шукати першу помилку?|Die Spur zeigt: Schritt 1 frei, Schritt 2 trifft eine Wand, Schritt 3 läuft nicht. Wo suchst du zuerst?|Trace: step 1 is clear; step 2 hits a wall; step 3 never runs. Where do you look first?
+2|3|1
+Первая команда, на которой ожидаемое расходится с фактом, задаёт точку отладки.|Перша команда, де очікуване розходиться з фактом, задає точку налагодження.|Suche den ersten Schritt, an dem Erwartung und Ergebnis auseinandergehen.|Find the first step where expected and actual results differ.
+
+Своя карта|Власна карта|Eigene Karte|Build your map
+На карте между стартом и целью стоит сплошная стена. Что проверить перед передачей карты другу?|Між стартом і ціллю суцільна стіна. Що перевірити перед передачею карти другові?|Zwischen Start und Ziel steht eine durchgehende Wand. Was prüfst du vor dem Weitergeben?|A solid wall separates start and goal. What should you check before sharing the map?
+Есть проходимый путь; файл открывается повторно|Є прохідний шлях; файл відкривається повторно|Es gibt einen Weg; die Datei lässt sich erneut öffnen|A route exists and the saved file opens again
+Только цвет карты|Лише колір карти|Nur die Farbe|Only the map colour
+Только название файла|Лише назву файлу|Nur den Dateinamen|Only the filename
+В редакторе воспользуйся проверкой карты, затем сохрани JSON и открой его снова.|У редакторі перевір карту, збережи JSON і відкрий його знову.|Prüfe die Karte im Editor, speichere JSON und öffne die Datei erneut.|Use the editor's map check, save JSON and open it again.
+
+События и координаты|Події та координати|Ereignisse und Koordinaten|Events and coordinates
+Спрайт в (4,2). При нажатии стрелки влево x уменьшается на 1. Где он после двух нажатий?|Спрайт у (4,2). Клавіша ліворуч зменшує x на 1. Де він після двох натискань?|Die Figur steht bei (4,2). Die Linkstaste verringert x um 1. Wo steht sie nach zwei Tastendrücken?|A sprite is at (4,2). Left decreases x by one. Where is it after two presses?
+(2,2)|(4,0)|(6,2)
+У события есть действие: каждый вызов меняет только x.|Подія має дію: кожен виклик змінює лише x.|Das Ereignis löst eine Aktion aus: Nur x ändert sich.|The event triggers an action; only x changes.
+
+Циклы и столкновения|Цикли й зіткнення|Schleifen und Kollisionen|Loops and collisions
+На поле 0…5 робот в клетке 1. Стена в 4. Он пытается идти вправо 4 раза, но прекращает движение перед стеной. Где остановится?|На полі 0…5 робот у клітинці 1. Стіна в 4. Він іде вправо 4 рази, але зупиняється перед стіною. Де він?|Auf dem Feld 0…5 startet er bei 1. Bei 4 ist eine Wand. Bis zu vier Schritte nach rechts, Stopp vor der Wand. Wo steht er?|On tiles 0…5 the robot starts at 1. Tile 4 is a wall. It tries four right moves and stops before the wall. Where does it stop?
+3|4|5
+Проверяй следующую клетку до того, как меняешь позицию.|Перевіряй наступну клітинку до зміни позиції.|Prüfe das nächste Feld, bevor du die Position änderst.|Check the next tile before changing position.
+
+Состояние и перезапуск|Стан і перезапуск|Zustand und Neustart|State and restart
+Перед перезапуском позиция 4 и счёт 7. Старт игры — позиция 0, счёт 0. Что проверять после кнопки «Сначала»?|До перезапуску позиція 4, рахунок 7. Старт: позиція 0, рахунок 0. Що перевірити після кнопки «Спочатку»?|Vor dem Neustart: Position 4 und Punkte 7. Startwerte sind 0 und 0. Was prüfst du nach dem Neustart?|Before restart: position 4 and score 7. Starting values are both 0. What should the reset button restore?
+(0,0)|(4,0)|(0,7)
+Состояние состоит из нескольких значений; сброс только одного оставляет баг.|Стан має кілька значень; скидання лише одного лишає помилку.|Der Zustand besteht aus mehreren Werten. Setze alle Startwerte zurück.|State holds several values. Resetting only one leaves a bug.
+
+Тест с игроком|Тест із гравцем|Spieltest|Playtest
+Игрок не может запустить игру клавиатурой, хотя мышью она запускается. Как подтвердить баг?|Гравець не може запустити гру клавіатурою, хоча миша працює. Як підтвердити помилку?|Ein Spiel startet mit der Maus, aber nicht mit der Tastatur. Wie belegst du den Fehler?|The game starts with a mouse but not the keyboard. How do you confirm the bug?
+Записать шаги Tab → Enter, ожидание и факт|Записати кроки Tab → Enter, очікування й факт|Tab → Enter sowie Erwartung und Ergebnis notieren|Record Tab → Enter, expected and actual behaviour
+Сказать, что игра плохая|Сказати, що гра погана|Sagen, das Spiel sei schlecht|Say the game is bad
+Заменить цвета|Змінити кольори|Die Farben austauschen|Change the colours
+Конкретные шаги позволяют другому человеку увидеть ту же проблему.|Конкретні кроки дають змогу іншій людині відтворити проблему.|Konkrete Schritte helfen anderen, den Fehler nachzustellen.|Concrete steps let another person reproduce the issue.
+
+Блоки в текстовый код|Блоки в текстовий код|Von Blöcken zu Textcode|Blocks to text code
+Блок дважды прибавляет 3 к x, которое начиналось с 1. Каким будет x?|Блок двічі додає 3 до x, яке дорівнювало 1. Яким буде x?|Ein Block addiert zweimal 3 zu x. x beginnt bei 1. Wie gross wird x?|A block adds 3 to x twice. x starts at 1. What is its final value?
+7|6|4
+Выполни прибавление дважды. Текст x += 3 означает прибавить 3 к текущему x.|Додай 3 двічі. Текст x += 3 означає додати 3 до поточного x.|Addiere zweimal. x += 3 erhöht das aktuelle x um 3.|Add twice. x += 3 adds 3 to the current x.
+
+Функции: вход и результат|Функції: вхід і результат|Funktionen: Eingabe und Ergebnis|Functions: input and result
+Функция удваивает число и прибавляет 1. Какой результат для входа 4?|Функція подвоює число й додає 1. Який результат для входу 4?|Eine Funktion verdoppelt die Eingabe und addiert 1. Was kommt bei 4 heraus?|A function doubles a number and adds one. What is the result for input 4?
+9|12|8
+Сначала умножение, затем сложение. Сравни также ответ для нуля.|Спершу множення, потім додавання. Перевір також нуль.|Erst multiplizieren, dann addieren. Prüfe auch die Eingabe null.|Multiply first, then add. Try input zero as well.
+
+Списки и циклы|Списки й цикли|Listen und Schleifen|Lists and loops
+Нужно собрать энергию из трёх батарей: [2, 0, 5]. Какую сумму даст обход всего списка?|Потрібно зібрати енергію з [2, 0, 5]. Яку суму дасть обхід списку?|Drei Batterien liefern [2, 0, 5]. Welche Summe ergibt der Durchlauf?|Three batteries give [2, 0, 5] units of energy. What is the total after visiting all of them?
+7|5|3
+Начни с нуля и прибавь каждый элемент, даже если он равен нулю.|Почни з нуля й додай кожен елемент, навіть нуль.|Beginne bei null und addiere jeden Wert, auch die null.|Start at zero and add every value, including zero.
+
+Граничный случай|Граничний випадок|Grenzfall|Boundary case
+Функция пропускает робота при батарее не ниже 2. Какая пара входов лучше всего проверяет переход между отказом и допуском?|Функція пропускає робота при заряді не нижче 2. Яка пара найкраще перевіряє межу дозволу?|Der Roboter darf ab Akkustand 2 passieren. Welches Paar prüft die Grenze am besten?|A robot may pass with battery level at least 2. Which input pair best tests the boundary?
+1, 2|3, 4|0, 1
+Проверь значение на самой границе и непосредственно ниже неё.|Перевір значення на межі та безпосередньо нижче.|Teste den Grenzwert und den Wert direkt darunter.|Test the boundary itself and the value immediately below.
+
+HTML и смысл|HTML і зміст|HTML und Bedeutung|Semantic HTML
+На странице нужно сделать настоящую кнопку «Начать», доступную с клавиатуры. Что выбрать?|На сторінці потрібна справжня кнопка «Почати», доступна з клавіатури. Що обрати?|Auf einer Seite brauchst du eine per Tastatur nutzbare Startschaltfläche. Welches Element passt?|The page needs a real, keyboard-accessible Start control. What element should you use?
+<button>|<div>|<img>
+Нативная кнопка имеет нужную роль и работает с Enter и пробелом.|Нативна кнопка має потрібну роль і працює з Enter та пробілом.|Eine native Schaltfläche hat die richtige Rolle und reagiert auf Enter und Leertaste.|A native button has the right role and responds to Enter and Space.
+
+CSS и маленький экран|CSS і малий екран|CSS und kleine Bildschirme|CSS and small screens
+Родитель шириной 320 px. Карточка имеет width: 600px и вызывает прокрутку. Какое правило позволит ей ужаться до ширины родителя?|Батьківський блок 320 px. Картка має width: 600px і спричиняє прокручування. Яке правило дасть їй вміститися?|Der Container ist 320 px breit. width: 600px erzeugt Überlauf. Welche Regel lässt die Karte schrumpfen?|The parent is 320 px wide. A card with width: 600px overflows. Which rule lets it shrink to fit?
+max-width: 100%|min-width: 600px|height: 320px
+Максимальная относительная ширина ограничивает карточку размером контейнера.|Максимальна відносна ширина обмежує картку розміром контейнера.|Die relative Maximalbreite begrenzt die Karte auf den Container.|A relative maximum width caps the card at its container size.
+
+Событие в интерфейсе|Подія в інтерфейсі|Ereignis im Interface|Interface events
+Кнопка «+» добавляет 1 к счёту 0. Что вызвать при каждом клике, чтобы число сразу изменилось на экране?|Кнопка «+» додає 1 до рахунку 0. Що виконати при кожному кліку, щоб число одразу змінилося на екрані?|Die Plus-Taste erhöht den Zähler ab 0. Was soll bei jedem Klick passieren, damit die Anzeige mitzieht?|The plus button adds 1 to a score starting at 0. What should each click do to update the display?
+Изменить счёт и отобразить его|Змінити рахунок і показати його|Zähler ändern und anzeigen|Update the score and display it
+Изменить только цвет|Змінити лише колір|Nur die Farbe ändern|Change only the colour
+Обнулить счёт|Обнулити рахунок|Den Zähler zurücksetzen|Reset the score
+Сначала меняется состояние, затем интерфейс показывает новое значение.|Спершу змінюється стан, тоді інтерфейс показує нове значення.|Erst den Zustand ändern, dann den neuen Wert anzeigen.|Change state first, then display the new value.
+
+Доступность страницы|Доступність сторінки|Barrierearme Seite|Accessible page
+На картинке показана схема эвакуационного выхода учебной карты. Что нужно дать пользователю, который не видит картинку?|На картинці схема виходу з навчальної карти. Що дати користувачу, який не бачить зображення?|Das Bild zeigt den Ausgang einer Übungskarte. Was braucht jemand, der das Bild nicht sieht?|An image shows the exit on a practice map. What should be provided for someone who cannot see it?
+Краткий текст о пути к выходу|Короткий текст про шлях до виходу|Eine kurze Textbeschreibung des Wegs|A short text description of the route
+Имя файла IMG_7|Назву файлу IMG_7|Den Dateinamen IMG_7|The filename IMG_7
+Только «картинка»|Лише «картинка»|Nur „Bild“|Just “image”
+Передавай смысл изображения, а не наличие файла.|Передавай зміст зображення, а не факт наявності файлу.|Beschreibe die Aussage, nicht bloss die Datei.|Convey the meaning, not just that a file exists.
+`;
+const more = `
+JSON и объект/JSON та об’єкт/JSON und Objekt/JSON and objects
+В записи {"title":"Nova","score":7} достань число. / У записі {"title":"Nova","score":7} дістань число. / Lies die Zahl aus {"title":"Nova","score":7}. / Read the number from {"title":"Nova","score":7}.
+score|title|name
+Ключ называется score. / Ключ має назву score. / Der Schlüssel heisst score. / The key is score.
+Фильтр и поиск/Фільтр і пошук/Filtern und Suchen/Filtering and search
+Карточки имеют 1, 2 и 3 звезды. Какие останутся при условии «не меньше двух»? / Картки мають 1, 2 і 3 зірки. Що лишиться за умови «не менше двох»? / Karten haben 1, 2 und 3 Sterne. Was bleibt bei mindestens zwei? / Cards have 1, 2 and 3 stars. What remains with at least two?
+2, 3|3|1, 2
+Граница включается; пустой результат тоже нужно обработать. / Межа включається; порожній результат теж треба обробити. / Die Grenze zählt mit; auch null Treffer brauchen eine Anzeige. / Include the boundary; handle an empty result too.
+Состояние и перенос/Стан і перенесення/Zustand übertragen/Transfer saved state
+Нужно перенести список в другой браузер без аккаунта. Что передать? / Треба перенести список до іншого браузера без облікового запису. Що передати? / Eine Liste soll ohne Konto in einen anderen Browser. Was gibst du weiter? / Move a list to another browser without an account. What do you transfer?
+JSON|CSS|PNG
+Экспорт сохраняет структуру; при импорте проверяй версию и формат. / Експорт зберігає структуру; під час імпорту перевіряй версію й формат. / Export erhält die Struktur; beim Import Version und Format prüfen. / Export preserves structure; check version and format on import.
+Данные и выводы/Дані й висновки/Daten und Schlüsse/Data and conclusions
+Из трёх ответов получены 4, пропуск и 6. Найди среднее только для известных чисел. / З трьох відповідей є 4, пропуск і 6. Знайди середнє лише для відомих чисел. / Drei Antworten: 4, fehlt, 6. Berechne den Mittelwert der bekannten Werte. / Three replies: 4, missing, 6. Find the mean of known values only.
+5|3.33|10
+Пропуск не ноль. Раздели сумму на число известных значений. / Пропуск не нуль. Поділи суму на кількість відомих значень. / Fehlend ist nicht null. Teile die Summe durch die Zahl bekannter Werte. / Missing is not zero. Divide the sum by the count of known values.
+Проверяемая задача/Перевірна задача/Überprüfbarer Auftrag/Testable task
+Выбери критерий для кнопки сброса, который можно проверить. / Обери перевірний критерій для кнопки скидання. / Wähle ein prüfbares Kriterium für die Reset-Taste. / Choose a testable criterion for the reset button.
+После нажатия счёт 0/Після натискання рахунок 0/Nach dem Klick steht der Zähler auf 0/The score is 0 after clicking|Стало удобнее/Стало зручніше/Es ist bequemer/It feels easier|Красиво/Гарно/Es sieht schön aus/It looks nice
+Хороший критерий говорит, что сделать и что увидеть. / Критерій каже, що зробити й побачити. / Ein Kriterium nennt Aktion und sichtbares Ergebnis. / A criterion gives an action and an observable result.
+Версии и откат/Версії та відкат/Versionen und Rückkehr/Versions and rollback
+Версия 3 ломает рабочий экспорт из версии 2. Как вернуть работу и не потерять эксперименты? / Версія 3 зламала експорт із версії 2. Як повернути роботу й не втратити експерименти? / Version 3 bricht den Export aus Version 2. Wie stellst du ihn wieder her, ohne den Versuch zu verlieren? / Version 3 breaks the export that worked in 2. Restore it without losing the experiment.
+Сохранить обе и выпустить 2/Зберегти обидві та випустити 2/Beide behalten und 2 veröffentlichen/Keep both and release 2|Стереть обе/Стерти обидві/Beide löschen/Delete both|Оставить только 3/Лишити лише 3/Nur 3 behalten/Keep only 3
+Отдельная рабочая версия нужна для отката; не удаляй историю. / Окрема робоча версія потрібна для відкату; не видаляй історію. / Ein stabiler Stand ermöglicht die Rückkehr; Geschichte behalten. / A stable version makes rollback possible; keep history.
+Пара и ревью/Пара й рецензія/Paararbeit und Review/Pair work and review
+Товарищ добавил новую кнопку. Какой отзыв поможет исправить конкретную проблему? / Напарник додав кнопку. Який відгук допоможе виправити конкретну проблему? / Ein Teammitglied hat eine Taste ergänzt. Welcher Kommentar hilft konkret? / A teammate added a button. Which review helps fix a specific problem?
+Tab не выделяет кнопку «Старт»/Tab не виділяє кнопку «Старт»/Tab erreicht Start nicht/Tab does not reach Start|Мне не нравится/Мені не подобається/Gefällt mir nicht/I dislike it|Перепиши всё/Перепиши все/Alles neu schreiben/Rewrite everything
+Назови место, действие и наблюдение. / Назви місце, дію й спостереження. / Nenne Stelle, Aktion und Beobachtung. / Name the location, action and observation.
+Командный выпуск/Командний випуск/Team-Release/Team release
+Две части по отдельности работают, но в общей сборке кнопка не запускает игру. Что проверить первым? / Окремі частини працюють, а разом кнопка не запускає гру. Що перевірити першим? / Beide Teile laufen einzeln; zusammen startet die Taste das Spiel nicht. Was prüfst du zuerst? / Both parts work alone, but together the button cannot start the game. What do you check first?
+Связь кнопки с запуском/Зв’язок кнопки із запуском/Verbindung zwischen Taste und Start/Connection between button and start|Цвет фона/Колір тла/Hintergrundfarbe/Background colour|Имя команды/Назву команди/Teamname/Team name
+Тестируй переход между частями, а не только каждую по отдельности. / Тестуй перехід між частинами, а не лише кожну окремо. / Teste den Übergang zwischen Teilen. / Test the handoff between parts, not just each part.
+Где нужен человек/Де потрібна людина/Wo Menschen entscheiden/Where people decide
+ИИ предложил выложить проект с именами одноклассников. Кто принимает решение о публикации? / ШІ запропонував викласти проєкт з іменами однокласників. Хто вирішує щодо публікації? / Eine KI schlägt vor, ein Projekt mit Namen von Mitschülern zu teilen. Wer entscheidet? / AI suggests publishing a project with classmates’ names. Who should decide?
+Люди; сначала убрать личное/Люди; спочатку прибрати особисте/Menschen; zuerst Persönliches entfernen/People; remove private details first|Сам ИИ/Сам ШІ/Die KI allein/The AI alone|Кто первым скачает/Хто першим завантажить/Wer zuerst herunterlädt/Whoever downloads first
+Помощник предлагает; люди отвечают за разрешения и данные. / Помічник пропонує; люди відповідають за дозволи й дані. / Die KI schlägt vor; Menschen verantworten Freigaben und Daten. / AI suggests; people are accountable for permission and data.
+Запрос с критерием/Запит із критерієм/Prompt mit Kriterium/Prompt with criteria
+Нужна подсказка к условию, но не готовое решение. Что попросишь? / Потрібна підказка до умови, не готове рішення. Що попросиш? / Du willst einen Tipp zur Bedingung, keine Lösung. Was fragst du? / You need a hint on a condition, not a full solution. What do you ask?
+Дай одну подсказку без ответа/Дай одну підказку без відповіді/Gib einen Tipp ohne Lösung/Give one hint, no answer|Сделай всё/Зроби все/Mach alles/Do everything|Дай мой пароль/Дай мій пароль/Nenne mein Passwort/Give my password
+Уточни задачу, предел помощи и ожидаемый формат. / Уточни завдання, межу допомоги й формат. / Definiere Ziel, Grenze und Format. / Specify the task, scope of help and format.
+Проверка ответа ИИ/Перевірка відповіді ШІ/KI-Antwort prüfen/Check an AI answer
+ИИ говорит: «Все чётные числа больше 5». Как опровергнуть утверждение? / ШІ каже: «Усі парні числа більші за 5». Як спростувати? / KI behauptet: Alle geraden Zahlen sind grösser als 5. Was widerlegt das? / AI claims all even numbers are greater than 5. What disproves it?
+2|8|9
+Один подходящий контрпример опровергает слово «все». / Один контрприклад спростовує слово «усі». / Ein Gegenbeispiel widerlegt „alle“. / One counterexample disproves “all”.
+Смещение выборки/Зміщення вибірки/Verzerrte Stichprobe/Sampling bias
+Ты опросил лишь любителей футбола. Можно ли решить, что вся школа предпочитает футбол? / Опитано лише любителів футболу. Чи можна судити про всю школу? / Nur Fussballfans wurden befragt. Gilt das Ergebnis für die ganze Schule? / Only football fans answered. Can you generalise to the whole school?
+Нет, выборка узкая/Ні, вибірка вузька/Nein, die Stichprobe ist zu eng/No, the sample is narrow|Да, всегда/Так, завжди/Ja, immer/Yes, always|Да, если красивый график/Так, якщо гарний графік/Ja, mit schöner Grafik/Yes, with a pretty chart
+Проверь, кого не спросили и почему это меняет вывод. / Перевір, кого не опитали та чому це змінює висновок. / Prüfe, wer fehlt und warum das den Schluss ändert. / Check who is missing and why that changes the conclusion.
+Идея и критерии/Ідея й критерії/Idee und Kriterien/Idea and criteria
+Делаешь учебную викторину. Что является наблюдаемым критерием для первого выпуска? / Робиш навчальну вікторину. Який критерій для першого випуску можна перевірити? / Du baust ein Lernquiz. Welches Kriterium für die erste Version kannst du prüfen? / You are making a learning quiz. What is a testable first-release criterion?
+Один вопрос даёт обратную связь/Одне запитання дає зворотний зв’язок/Eine Frage gibt Rückmeldung/One question gives feedback|Понравится всем/Сподобається всім/Es gefällt allen/Everyone likes it|Не будет кода/Не буде коду/Kein Code/No code
+Сначала докажи одну маленькую полезную функцию. / Спочатку доведи одну маленьку корисну функцію. / Belege zuerst eine kleine, nützliche Funktion. / Prove one small useful feature first.
+Рабочий прототип/Робочий прототип/Funktionsprototyp/Working prototype
+Есть час до показа игры. Что сделать первым? / До показу гри година. Що зробити першим? / Eine Stunde bis zur Demo. Was baust du zuerst? / You have one hour before a game demo. What first?
+Путь от старта до результата/Шлях від старту до результату/Den Weg vom Start zum Ergebnis/A path from start to outcome|Десять тем оформления/Десять тем оформлення/Zehn Designs/Ten visual themes|Экран регистрации/Екран реєстрації/Einen Login/An account screen
+Сделай минимальную последовательность действий, которую можно пройти целиком. / Зроби найкоротшу послідовність, яку можна пройти повністю. / Baue zuerst einen vollständigen Minimalablauf. / Build the shortest complete flow.
+Наблюдение пользователя/Спостереження користувача/Nutzertest beobachten/Observe a user
+Участник не видит, куда нажать дальше. Как получить полезное наблюдение? / Учасник не бачить, куди натиснути далі. Як отримати корисне спостереження? / Eine Testperson findet den nächsten Schritt nicht. Wie lernst du daraus? / A tester cannot see what to click next. How do you learn from that?
+Спросить, чего он ожидал/Запитати, чого він очікував/Nach der Erwartung fragen/Ask what they expected|Кликнуть за него/Натиснути за нього/Für die Person klicken/Click for them|Записать полное имя/Записати повне ім’я/Den ganzen Namen notieren/Record their full name
+Не подсказывай заранее; фиксируй действие и затруднение без имён. / Не підказуй наперед; фіксуй дію й труднощі без імен. / Nicht vorsagen; Aktion und Hürde ohne Namen notieren. / Do not lead; record action and friction without names.
+Демо и доказательство/Демо й доказ/Demo und Nachweis/Demo and evidence
+Что лучше всего показывает, что проект действительно работает? / Що найкраще показує, що проєкт працює? / Was zeigt am besten, dass das Projekt funktioniert? / What shows most clearly that the project works?
+Запуск и один видимый тест/Запуск і один видимий тест/Start und ein sichtbarer Test/A run and one visible test|Красивое обещание/Гарна обіцянка/Ein schönes Versprechen/A nice promise|Длинное имя файла/Довга назва файлу/Ein langer Dateiname/A long filename
+Покажи действие, результат и то, что пока не работает. / Покажи дію, результат і те, що ще не працює. / Zeige Aktion, Ergebnis und eine offene Grenze. / Show action, result and one current limitation.
+`;
+const locales=['ru','uk','de','en'];
+const tagged=(parts)=>Object.fromEntries(locales.map((l,i)=>[l,parts[i]??parts[0]]));
+const four=(s,d)=>{const a=s.split(d).map(x=>x.trim());if(a.length!==1&&a.length!==4)throw Error('Invalid quartet: '+s);return tagged(a)};
+const early=raw.trim().split(/\n\s*\n/).map(block=>{
+ const lines=block.split('\n');
+ const opts=lines.slice(2,-1);
+ const choices=opts.length===1?opts[0].split('|').map(v=>tagged([v])):opts.map(v=>four(v,'|'));
+ if(choices.length!==3)throw Error(lines[0]);
+ return [four(lines[0],'|'),four(lines[1],'|'),choices,four(lines.at(-1),'|')];
+});
+const other=[more,weekExtra].flatMap(s=>{
+ const lines=s.trim().split('\n');
+ if(lines.length%4!==0)throw Error('Incomplete section');
+ return Array.from({length:lines.length/4},(_,i)=>{
+  const [name,prompt,choices,why]=lines.slice(i*4,i*4+4);
+  const opts=choices.split('|').map(x=>four(x,'/'));if(opts.length!==3)throw Error(name);
+  return [four(name,'/'),four(prompt,' / '),opts,four(why,' / ')];
+ });
+});
+if(early.length!==16||other.length!==32)throw Error('Incorrect course count');
+return [...early,...other];
+})();
+
+const projectLocale={
+ ru:['Практический проект','Имя проекта без личных данных','Текст кнопки','Тема','Светлая','Тёмная','Предпросмотр','Скачать страницу','Счёт','Сбросить','Только записи с баллом не ниже','Нет совпадений','Скачать данные','Проверь узкую ширину и работу кнопки с клавиатуры.','Проверь пустой набор, число 0 и значение на границе.','На экране','Нажми кнопку три раза, затем проверь сброс.'],
+ uk:['Практичний проєкт','Назва проєкту без особистих даних','Текст кнопки','Тема','Світла','Темна','Попередній перегляд','Завантажити сторінку','Рахунок','Скинути','Лише записи з балом не нижче','Немає збігів','Завантажити дані','Перевір вузький екран і роботу кнопки з клавіатури.','Перевір порожній набір, нуль та значення на межі.','На екрані','Натисни кнопку тричі, потім перевір скидання.'],
+ de:['Praxisprojekt','Projektname ohne persönliche Daten','Tastentext','Thema','Hell','Dunkel','Vorschau','Seite herunterladen','Punkte','Zurücksetzen','Nur Einträge ab Punktzahl','Keine Treffer','Daten herunterladen','Teste den schmalen Bildschirm und die Tastatur.','Teste keine Treffer, null und den Grenzwert.','Auf dem Bildschirm','Drücke die Taste dreimal und teste dann Reset.'],
+ en:['Hands-on project','Project name without personal details','Button text','Theme','Light','Dark','Preview','Download page','Score','Reset','Only records with score at least','No matches','Download data','Check a narrow screen and operate the button with the keyboard.','Try no results, zero and a score exactly at the threshold.','On screen','Press the button three times, then test the reset.']
+};
+const projectAssignments=[
+ ['Сделай проходимую карту с батареей и открой экспортированный JSON.','Створи прохідну карту з батареєю та відкрий експортований JSON.','Erstelle eine lösbare Karte mit Akku und öffne ihr JSON erneut.','Make a solvable map with a battery and reopen its exported JSON.'],
+ ['Испытай счётчик трижды и покажи второму игроку, как сбросить счёт.','Випробуй лічильник тричі й покажи другому гравцеві, як скинути рахунок.','Teste den Zähler dreimal und zeige einer zweiten Person den Reset.','Test the counter three times and show another player how to reset it.'],
+ ['Зафиксируй один обычный и два граничных входа и сравни результаты.','Запиши один звичайний і два граничні входи та порівняй результати.','Notiere einen normalen und zwei Grenzfälle und vergleiche die Ergebnisse.','Record one typical and two boundary inputs and compare results.'],
+ ['Собери страницу, скачай HTML и открой его в браузере. Проверь Tab и Enter.','Збери сторінку, завантаж HTML і відкрий у браузері. Перевір Tab і Enter.','Baue eine Seite, öffne ihr HTML im Browser und prüfe Tab und Enter.','Build a page, open the downloaded HTML in a browser and test Tab and Enter.'],
+ ['Проверь фильтр на 0, 2 и 99. Открой выгруженный JSON и сравни записи.','Перевір фільтр на 0, 2 й 99. Відкрий JSON та порівняй записи.','Teste den Filter mit 0, 2 und 99. Öffne das JSON und vergleiche Einträge.','Test the filter with 0, 2 and 99. Open the exported JSON and compare the records.'],
+ ['Обменяйся проектом в паре, запиши один дефект, исправь и сохрани обе версии.','Обміняйся проєктом у парі, запиши помилку, виправ і збережи обидві версії.','Tauscht Projekte, notiert einen Fehler, korrigiert ihn und behaltet beide Fassungen.','Swap projects, record one bug, fix it and keep both versions.'],
+ ['Придумай два учебных совета, проверь их контрпримером и отметь предел проверки.','Придумай дві навчальні поради, перевір контрприкладом і зазнач межу.','Erfinde zwei Lerntipps, prüfe sie mit einem Gegenbeispiel und nenne die Grenze.','Write two practice tips, test them with counterexamples and state a limitation.'],
+ ['Выбери карту, игру или веб-страницу. Покажи один сценарий и одну открытую проблему.','Обери карту, гру чи сторінку. Покажи сценарій і одну відкриту проблему.','Wähle Karte, Spiel oder Seite. Zeige einen Ablauf und eine offene Frage.','Choose a map, game or page. Demonstrate one flow and one open issue.'],
+ ['Проверь пустой и обычный список. Запиши, какой вывод можно сделать, а какой нет.','Перевір порожній і звичайний список. Запиши, який висновок можна зробити.','Prüfe eine leere und eine normale Liste. Halte einen belegten und einen unbelegten Schluss fest.','Test an empty and a normal list. Record one supported and one unsupported claim.'],
+ ['Составь три вымышленных правила, привяжи два ответа к источникам и добавь отказ при неизвестном вопросе.','Склади три вигадані правила, прив’яжи дві відповіді до джерел і додай відмову для невідомого запиту.','Schreibe drei fiktive Regeln, belege zwei Antworten und definiere eine unbekannte Frage.','Write three fictional rules, cite two answers and handle an unknown question.'],
+ ['Раздели работу, согласуй общий формат, затем пройди сценарий от старта до конца.','Поділи роботу, узгодь спільний формат і пройди сценарій від старту до кінця.','Teilt die Arbeit, vereinbart ein Format und testet den ganzen Ablauf.','Split the work, agree a shared format and test the whole flow.'],
+ ['Скачай записи, выбери два проекта, покажи изменения и сформулируй один следующий тест.','Завантаж записи, обери два проєкти, покажи зміни й сформулюй один наступний тест.','Lade Notizen herunter, wähle zwei Projekte, zeige Änderungen und plane einen Test.','Download your notes, pick two projects, show what changed and plan one next test.']
+];
+const projectData=[{name:'Nova',score:0},{name:'Luna',score:2},{name:'Vega',score:3}];
+function projectValid(o){
+ o=o&&typeof o==='object'?o:{};
+ return {title:typeof o.title==='string'?o.title.slice(0,80):'',button:typeof o.button==='string'?o.button.slice(0,36):'',theme:o.theme==='dark'?'dark':'light',threshold:Number.isFinite(o.threshold)?Math.min(99,Math.max(0,Math.trunc(o.threshold))):0};
+}
+function createProject({get,lang,save,render,act,esc,download,app}) {
+ let count=0;
+ const P=()=>projectLocale[lang()];
+ const web=n=>n>=13&&n<=16;
+ const games=n=>n>=5&&n<=8;
+ const table=n=>n>=17&&n<=20;
+ const current=()=>get().project;
+ function filtration(){return projectData.filter(row=>row.score>=current().threshold);}
+ const projectHTML=(x)=>{
+   const p=P(), state=current(), dark=state.theme==='dark', title=state.title.trim()||p[0], text=state.button.trim()||'+1';
+   return '<!doctype html><html lang="'+lang()+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>body{font:1.1rem system-ui;max-width:40rem;margin:auto;padding:1.2rem;background:'+(dark?'#16233c;color:#fff':'#fff;color:#17243a')+'}h1{overflow-wrap:anywhere}button{min-height:44px;padding:.4rem .75rem}button:focus-visible{outline:3px solid #179adb}</style><h1>'+esc(title)+'</h1><p aria-live="polite">'+p[8]+': <strong id="result">0</strong></p><button type="button" id="add">'+esc(text)+'</button> <button type="button" id="reset">'+p[9]+'</button><script>const r=document.getElementById("result");document.getElementById("add").onclick=()=>{r.textContent=Number(r.textContent)+1};document.getElementById("reset").onclick=()=>{r.textContent=0};'+'<'+'/script>';
+ };
+ function sync(){
+   const p=P(), st=current();
+   const t=app.querySelector('#p-preview-title'), b=app.querySelector('#c-p-add'), d=app.querySelector('#p-preview');
+   if(t)t.textContent=st.title.trim()||p[0];
+   if(b)b.textContent=st.button.trim()||'+1';
+   if(d)d.dataset.theme=st.theme;
+   const rows=app.querySelector('#p-table');
+   if(rows)rows.innerHTML=filtration().map(x=>'<li>'+esc(x.name)+' · '+x.score+'</li>').join('')||'<li>'+p[11]+'</li>';
+ }
+ return {view(n){
+   const st=current(), p=P(), selector=web(n);
+   if(games(n)||selector)return '<section class="panel course-panel" aria-label="'+p[0]+'"><h2>'+p[0]+'</h2><p>'+p[selector?13:16]+'</p>'+
+    (selector?'<div class="row flow"><label>'+p[1]+'<input id="p-title" type="text" maxlength="80" value="'+esc(st.title)+'"></label><label>'+p[2]+'<input id="p-label" type="text" maxlength="36" value="'+esc(st.button)+'"></label><label>'+p[3]+' <select id="p-theme"><option value="light" '+(st.theme==='light'?'selected':'')+'>'+p[4]+'</option><option value="dark" '+(st.theme==='dark'?'selected':'')+'>'+p[5]+'</option></select></label></div>':'')+
+    '<div id="p-preview" class="project-preview" data-theme="'+st.theme+'"><p class="meta">'+p[6]+'</p><h3 id="p-preview-title">'+esc(selector&&st.title.trim()||p[0])+'</h3><p aria-live="polite">'+p[8]+': <strong id="p-score">'+count+'</strong></p><div class="row flow">'+act('c-p-add',selector&&st.button.trim()||'+1','action')+act('c-p-reset',p[9])+'</div></div>'+(selector?act('c-p-html',p[7],'quiet'):'')+'</section>';
+   if(table(n))return '<section class="panel course-panel" aria-label="'+p[0]+'"><h2>'+p[0]+'</h2><p>'+p[14]+'</p><label>'+p[10]+' <input id="p-threshold" type="number" min="0" max="99" value="'+st.threshold+'"></label><ul id="p-table" aria-live="polite">'+(filtration().map(x=>'<li>'+esc(x.name)+' · '+x.score+'</li>').join('')||'<li>'+p[11]+'</li>')+'</ul>'+act('c-p-json',p[12])+'</section>';
+   return '';
+ },input(e){const st=current(), v=e.target.value, id=e.target.id;if(id==='p-title')st.title=v.slice(0,80);else if(id==='p-label')st.button=v.slice(0,36);else if(id==='p-theme')st.theme=v==='dark'?'dark':'light';else if(id==='p-threshold')st.threshold=Math.min(99,Math.max(0,Math.trunc(Number(v)||0)));else return;save();sync();},
+ click(a){if(a==='c-p-add'||a==='c-p-reset'){count=a==='c-p-reset'?0:count+1;const node=app.querySelector('#p-score');if(node)node.textContent=count;}if(a==='c-p-html')download(projectHTML(), 'code-school-page.html','text/html');if(a==='c-p-json')download(JSON.stringify(filtration(),null,2),'code-school-records.json','application/json');}};
+}
+
+const courseLocales={
+ru:['Учебный маршрут','Школа кода · 10–13 лет','Научись делать игры, страницы и инструменты','Проходи занятия в своём темпе. Проверь решение, открой лабораторию и сохрани результат на этом устройстве.','Продолжить обучение','Основной курс','Расширение','Месяц','Занятие','Готово','К маршруту','Проверить ответ','Попробуй ещё раз.','Верно.','Разбор и подсказка','Дальше','Практика с кодом','Запустить проверки','Вставь значение вместо пропуска. Код в этой лаборатории выполняется только в пределах шаблона.','Не все проверки прошли. Сравни вход, результат и ожидание.','Все проверки пройдены.','Открой мастерскую робота','Рабочая запись проекта','Запиши без личных данных: что сделал, как проверил и что улучшишь.','Скачать запись','Твой результат','Ответь на вопрос','Поле пустое или содержит недопустимое значение.','Пройди проверку и сохрани свой вывод.','Ожидается','Получено','Только на этом устройстве','Открыть занятие','Сделай свою карту, игру или мини-инструмент. Сохраняй версии и показывай проверку, а не только результат.','Заметка автоматически сохраняется в этом браузере, если доступно локальное хранилище.','Подсказка','Чтобы завершить занятие, пройди и проверку ответа, и лабораторию.','Отметь, что добавил в проект, и запиши один результат проверки.','О себе, адресах и паролях писать не нужно.'],
+uk:['Навчальний маршрут','Школа коду · 10–13 років','Навчися створювати ігри, сторінки й інструменти','Проходь заняття у своєму темпі. Перевір рішення, відкрий лабораторію та збережи результат на цьому пристрої.','Продовжити навчання','Основний курс','Розширення','Місяць','Заняття','Готово','До маршруту','Перевірити','Спробуй ще раз.','Правильно.','Пояснення й підказка','Далі','Практика з кодом','Запустити перевірки','Встав значення замість пропуску. Код у цій лабораторії виконується лише в межах шаблону.','Не всі перевірки пройшли. Порівняй вхід, результат і очікування.','Усі перевірки пройдено.','Відкрити майстерню робота','Робочий запис проєкту','Запиши без особистих даних: що зробив, як перевірив і що поліпшиш.','Завантажити запис','Твій результат','Дай відповідь','Поле порожнє або містить неприпустиме значення.','Пройди перевірку й збережи висновок.','Очікується','Отримано','Лише на цьому пристрої','Відкрити заняття','Зроби власну карту, гру або мініінструмент. Зберігай версії та показуй перевірку, не лише результат.','Нотатка зберігається в цьому браузері, якщо доступне локальне сховище.','Підказка','Для завершення заняття пройди і перевірку відповіді, і лабораторію.','Відзнач, що додав до проєкту, і запиши один результат перевірки.','Не пиши про себе, адреси й паролі.'],
+de:['Lernpfad','Codeschule · 10–13 Jahre','Baue Spiele, Webseiten und Werkzeuge','Lerne im eigenen Tempo. Prüfe die Lösung, öffne das Labor und speichere auf deinem Gerät.','Weiterlernen','Grundkurs','Vertiefung','Monat','Lektion','Fertig','Zum Lernpfad','Antwort prüfen','Versuche es noch einmal.','Richtig.','Erklärung und Tipp','Weiter','Code-Labor','Tests starten','Fülle die Lücke. Dieses Labor führt Code nur innerhalb der Vorlage aus.','Nicht alle Tests bestanden. Vergleiche Eingabe, Ergebnis und Erwartung.','Alle Tests bestanden.','Roboterwerkstatt öffnen','Projektnotiz','Notiere ohne persönliche Daten: Was hast du gebaut, geprüft und möchtest du verbessern?','Notiz herunterladen','Dein Ergebnis','Wähle eine Antwort','Das Feld ist leer oder der Wert ist ungültig.','Prüfe deine Antwort und halte deine Erkenntnis fest.','Erwartet','Erhalten','Nur auf diesem Gerät','Lektion öffnen','Baue deine eigene Karte, ein Spiel oder ein Werkzeug. Bewahre Versionen und zeige deine Tests.','Die Notiz bleibt in diesem Browser, sofern Speicher verfügbar ist.','Tipp','Für den Abschluss brauchst du die richtige Antwort und das bestandene Labor.','Notiere, was du ergänzt hast, und ein konkretes Testergebnis.','Schreibe keine Namen, Adressen oder Passwörter auf.'],
+en:['Learning path','Code School · ages 10–13','Build games, web pages and tools','Learn at your own pace. Check your answer, open the lab and save progress on this device.','Continue learning','Core course','Extension','Month','Lesson','Complete','Back to path','Check answer','Try again.','Correct.','Explanation and hint','Next','Code lab','Run checks','Fill the blank. This lab only runs code within the supplied template.','Some checks failed. Compare the input, actual and expected results.','All checks passed.','Open the robot workshop','Project notes','Without personal details, record what you made, how you tested it and what you would improve.','Download notes','Your result','Choose an answer','The field is empty or the value is invalid.','Check your answer and save what you learned.','Expected','Actual','On this device only','Open lesson','Build your own map, game or tool. Keep versions and show the test, not just the result.','The note stays in this browser if local storage is available.','Hint','Finish both the answer check and the lab to complete this lesson.','Record what you added and one specific test result.','Do not enter names, addresses or passwords.']
+};
+const courseMonths=[
+['Робот и карта','Робот і карта','Roboter und Karte','Robot and map'],['Мини-игра','Мінігра','Minispiel','Mini-game'],['Логика в коде','Логіка в коді','Logik im Code','Logic in code'],['Свой сайт','Власний сайт','Eigene Website','Your website'],['Данные и хранение','Дані й зберігання','Daten und Speicher','Data and storage'],['Командная разработка','Командна розробка','Team-Entwicklung','Team development'],['Проверяй ИИ','Перевіряй ШІ','KI überprüfen','Check AI'],['Итоговый проект','Підсумковий проєкт','Abschlussprojekt','Capstone'],['Python и автоматизация','Python й автоматизація','Python und Automation','Python and automation'],['Помощник по правилам','Помічник за правилами','Regel-Assistent','Rule-based helper'],['Командный выпуск','Командний випуск','Team-Release','Team release'],['Портфолио','Портфоліо','Portfolio','Portfolio']
+];
+// The lab previews execute only fixed pure models, never learner-provided code.
+const courseLabs={
+1:['JavaScript','x = 0 + ____;', ['0 + 2','3 + 2'], v=>v===2, v=>[0+v,3+v],[2,5]],
+5:['JavaScript','const x = start + delta * ____;', ['start=4, delta=-1','start=0, delta=1'],v=>v===2,v=>[4-v,v],[2,2]],
+6:['JavaScript','for (let i = 0; i < ____; i++) { moveUntilWall(); }',['start=1 wall=4','start=0 wall=5'],v=>v===4,v=>[Math.min(1+v,3),Math.min(v,4)],[3,4]],
+9:['JavaScript','for (let i = 0; i < ____; i++) x += 3;',['start=1','start=0'],v=>v===2,v=>[1+v*3,v*3],[7,6]],
+10:['JavaScript','function f(x) { return x * ____ + 1; }',['f(4)','f(0)','f(-1)'],v=>v===2,v=>[4*v+1,1,1-v],[9,1,-1]],
+11:['JavaScript','let total = ____;\nfor (const value of list) total += value;',['[2,0,5]','[]','[-1,3]'],v=>v===0,v=>[v+7,v,v+2],[7,0,2]],
+12:['JavaScript','function canPass(battery) { return battery >= ____; }',['1','2','5'],v=>v===2,v=>[+(1>=v),+(2>=v),+(5>=v)],[0,1,1]],
+17:['JavaScript','const points = record["____"];',['{score:7,title:"Nova"}','{score:0,title:"Luna"}'],v=>v==='score',v=>[{score:7,title:'Nova'}[v]??'∅',{score:0,title:'Luna'}[v]??'∅'],[7,0]],
+18:['JavaScript','const found = stars.filter(n => n >= ____);',['[1,2,3]','[0,1]'],v=>v===2,v=>[[1,2,3].filter(n=>n>=v).join(', ')||'∅',[0,1].filter(n=>n>=v).join(', ')||'∅'],['2, 3','∅']],
+20:['JavaScript','const avg = (4 + 6) / ____;',['[4, ∅, 6]'],v=>v===2,v=>[Math.round(1000/v)/100],[5]],
+27:['JavaScript','const counterexample = ____;\n// n % 2 === 0 and n <= 5',['n % 2','n <= 5'],v=>v%2===0&&v<=5,v=>[v%2,+(v<=5)],[0,1]],
+33:['Python','print(____)',['stdout'],v=>v===3,v=>[v],[3]],
+34:['Python','print(____(items))',['[2,4,6]','[]','[7]'],v=>v==='len',v=>[[2,4,6],[],[7]].map(a=>v==='len'?a.length:v==='sum'?a.reduce((a,b)=>a+b,0):'∅'),[3,0,1]],
+36:['Python','print(values.index(max(values)) + ____)',['[4,7,5]','[9,7,5]'],v=>v===1,v=>[1+v,v],[2,1]],
+38:['JSON','{"rule_id": "____"}',['R1: 3 players · R2: 2 points · R3: 30 min'],v=>v.toUpperCase()==='R3',v=>[v.toUpperCase()],['R3']],
+42:['JavaScript','const score = event["____"];',['{points:3}','{points:0}'],v=>v==='points',v=>[{points:3}[v]??'∅',{points:0}[v]??'∅'],[3,0]]
+};
+const courseWordLabs=new Set([17,34,38,42]);
+function courseState(input) {
+ const o=input&&typeof input==='object'?input:{};
+ const ids=x=>Array.isArray(x)?[...new Set(x.filter(n=>Number.isInteger(n)&&n>=1&&n<=48))]:[];
+ const pairs=(v,max)=>Object.fromEntries(Object.entries(v&&typeof v==='object'?v:{}).filter(([k,x])=>/^(?:[1-9]|[1-3][0-9]|4[0-8])$/.test(k)&&typeof x==='string').map(([k,x])=>[k,x.slice(0,max)]));
+ return {done:ids(o.done),quiz:ids(o.quiz),lab:ids(o.lab),notes:pairs(o.notes,2000),inputs:pairs(o.inputs,20),project:projectValid(o.project),current:Number.isInteger(o.current)&&o.current>=1&&o.current<=48?o.current:0};
+}
+function courseCore(n){return ['function','__proto__','prototype','constructor'].includes(n);}
+function courseRun(n, input) {
+ const spec=courseLabs[n], str=String(input??'').trim();
+ if(!spec) return null;
+ if(courseWordLabs.has(n)?(!/^[A-Za-z][A-Za-z0-9_]{0,14}$/.test(str)||courseCore(str)):! /^-?\d{1,3}$/.test(str))return {valid:false,pass:false};
+ const v=courseWordLabs.has(n)?str:Number(str), values=spec[4](v), expected=spec[5];
+ return {valid:true,pass:spec[3](v)&&expected.every((x,i)=>x===values[i]),rows:expected.map((want,i)=>[spec[2][i],String(want),String(values[i])])};
+}
+function createCourse({get,lang,save,render,act,esc,openStudio,app}) {
+ let chosen=null, answer=null, output=null, month=0;
+ const C=()=>courseLocales[lang()];
+ const iLang=()=>['ru','uk','de','en'].indexOf(lang());
+ const T=(x)=>x[lang()];
+ const download=(data,name,type)=>{const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=name;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1500);};
+ const project=createProject({get,lang,save,render,act,esc,download,app});
+
+ const setCurrent=(n)=>{get().current=n;if(n)month=Math.floor((n-1)/4);chosen=null;answer=null;output=null;save();render('main');window.scrollTo(0,0);};
+ const rank=n=>[(n+1)%3,(n+2)%3,n%3];
+ const checkDone=n=>{
+   const st=get();
+   if(st.quiz.includes(n)&&(!courseLabs[n]||st.lab.includes(n))&&!st.done.includes(n))st.done.push(n);
+ };
+ const showIndex=()=>{
+   const s=get(), c=C(), first=Array.from({length:48},(_,i)=>i+1).find(x=>!s.done.includes(x))??1;
+   const count=(a,b)=>s.done.filter(n=>n>=a&&n<=b).length;
+   return '<div class="course-hero"><div><span class="eyebrow">'+c[1]+'</span><h1>'+c[2]+'</h1><p>'+c[3]+'</p>'+act('c-open-'+first,c[4],'action')+'</div><div class="course-art" aria-hidden="true">⌘<span>&lt;/&gt;</span>✦</div></div><div class="course-summary"><div><strong>'+c[5]+'</strong><span>'+count(1,32)+' / 32</span><progress max="32" value="'+count(1,32)+'" aria-label="'+c[5]+'"></progress></div><div><strong>'+c[6]+'</strong><span>'+count(33,48)+' / 16</span><progress max="16" value="'+count(33,48)+'" aria-label="'+c[6]+'"></progress></div></div><div class="month-grid">'+courseMonths.map((m,j)=>{
+    const chosen=j===month, a=j*4+1;
+    return '<section class="month-card"><button type="button" data-action="c-month-'+j+'" id="c-month-'+j+'" aria-expanded="'+chosen+'" aria-controls="c-lessons-'+j+'"><span class="meta">'+c[7]+' '+(j+1)+' · '+count(a,a+3)+'/4</span><strong>'+esc(m[iLang()])+'</strong></button><div class="month-lessons" id="c-lessons-'+j+'" '+(chosen?'':'hidden')+'>'+weekData.slice(j*4,j*4+4).map((l,k)=>act('c-open-'+(a+k),(s.done.includes(a+k)?'✓ ':'')+(a+k)+'. '+T(l[0]))).join('')+'</div></section>';
+   }).join('')+'</div>';
+ };
+ function show(){
+   const s=get(), n=s.current, c=C();if(!n)return showIndex();
+   const [title,prompt,opts,why]=weekData[n-1], spec=courseLabs[n], tested=s.lab.includes(n);
+   const grade=answer===null?'':answer?c[13]:c[12];
+   const rows=output?.rows?.map(([x,e,a])=>'<tr><th scope="row"><code>'+esc(x)+'</code></th><td>'+esc(e)+'</td><td>'+esc(a)+'</td><td aria-hidden="true">'+(e===a?'✓':'×')+'</td></tr>').join('');
+   const lab=spec?'<section class="panel course-panel"><p class="meta">'+esc(spec[0])+'</p><h2>'+c[16]+'</h2><p>'+c[18]+'</p><pre><code>'+esc(spec[1])+'</code></pre><label for="c-input">'+c[16]+'</label><div class="row flow"><input id="c-input" type="text" maxlength="20" '+(courseWordLabs.has(n)?'':'inputmode="numeric"')+' autocomplete="off" value="'+esc(s.inputs[n]??'')+'">'+act('c-run',c[17],'action')+'</div><p id="c-lab-result" class="feedback '+((output?.pass||!output&&tested)?'success':'try')+'" role="status">'+(output?(!output.valid?c[27]:output.pass?c[20]:c[19]):tested?c[20]:'')+'</p>'+(rows?'<div class="course-table"><table><thead><tr><th aria-label="'+c[16]+'"></th><th>'+c[29]+'</th><th>'+c[30]+'</th><th aria-label="'+c[24]+'"></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'')+'</section>':'';
+   return '<div class="course-lesson">'+act('c-back',c[10])+'<p class="eyebrow">'+c[7]+' '+(Math.ceil(n/4))+' · '+c[8]+' '+n+' / 48'+(s.done.includes(n)?' · ✓ '+c[9]:'')+'</p><h1>'+esc(T(title))+'</h1>'+(spec?'<p>'+c[36]+'</p>':'')+(n<=4?'<div class="row">'+act('c-studio-'+n,c[21],'action')+'</div>':'')+
+     '<section class="panel course-panel"><h2>'+c[26]+'</h2><fieldset><legend>'+esc(T(prompt))+'</legend><div class="course-options">'+rank(n).map(k=>'<label><input type="radio" name="c-choice" value="'+k+'" '+(chosen===k?'checked':'')+'><span>'+esc(T(opts[k]))+'</span></label>').join('')+'</div></fieldset>'+act('c-check',c[11],'action',chosen===null?'disabled':'')+'<p class="feedback '+(answer===true?'success':'try')+'" role="status">'+grade+'</p><details '+(answer!==null?'open':'')+'><summary>'+c[14]+'</summary><p>'+esc(T(why))+'</p></details></section>'+lab+project.view(n)+
+     '<section class="panel course-panel"><h2>'+c[22]+'</h2><p>'+c[n%4===0?37:23]+'</p>'+(n%4===0?'<p>'+esc(projectAssignments[n/4-1][iLang()])+'</p>':'')+'<label for="c-note">'+c[22]+'</label><textarea id="c-note" maxlength="2000" rows="4" autocomplete="off">'+esc(s.notes[n]??'')+'</textarea><p class="meta">'+c[34]+' '+c[38]+'</p>'+act('c-flash',c[24])+'</section><div class="row flow">'+(s.done.includes(n)&&n<48?act('c-open-'+(n+1),c[15],'action'):'')+act('c-export',c[24]+' · JSON')+'</div></div>';
+ }
+ function click(a){
+   const s=get(), n=s.current, c=C();
+   if(a.startsWith('c-p-'))return project.click(a);
+   if(a==='c-back')return setCurrent(0);
+   if(a.startsWith('c-month-')){month=Number(a.slice(8));return render(a);}
+   if(a.startsWith('c-open-'))return setCurrent(Number(a.slice(7)));
+   if(a.startsWith('c-studio-'))return openStudio(Number(a.slice(9)));
+   if(a==='c-check'&&chosen!==null){answer=chosen===0;if(answer&&!s.quiz.includes(n))s.quiz.push(n);checkDone(n);save();}
+   if(a==='c-run'&&courseLabs[n]){output=courseRun(n,s.inputs[n]);if(output.pass&&!s.lab.includes(n))s.lab.push(n);checkDone(n);save();}
+   if(a==='c-flash'||a==='c-export'){
+    const blob=new Blob([JSON.stringify({format:'code-school-notes',version:1,complete:s.done,notes:Object.fromEntries(Object.entries(s.notes).filter(([k])=>a==='c-export'||Number(k)===n))},null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob), anchor=document.createElement('a');anchor.href=url;anchor.download='code-school-notes'+(a==='c-flash'?'-'+n:'')+'.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return;
+   }
+   render(a);
+ }
+ function input(e) {
+   if(e.target.id.startsWith('p-'))return project.input(e);
+   const n=get().current;if(!n)return;
+   if(e.target.id==='c-note'){get().notes[n]=e.target.value.slice(0,2000);save();}
+   if(e.target.id==='c-input'){get().inputs[n]=e.target.value.slice(0,20);save();}
+   if(e.target.name==='c-choice'){
+      chosen=Number(e.target.value);
+      const btn=app.querySelector('#c-check');if(btn)btn.disabled=false;
+   }
+ }
+ return {render:show,click,input,label:()=>C()[0],doneText:()=>C()[0]+': '+get().done.length+' / 48'};
+}
+
 (() => {
 'use strict';
 const key='code-school.v2';
 const app=document.getElementById('app');
-const blank=()=>({lang:'ru',lessons:[],games:[],studio:studioState()});
-let data=blank(), canSave=true, page='studio', displayQuiz=null, stage=0, program=[], result='', spot=null, frame=false;
+const blank=()=>({lang:'ru',lessons:[],games:[],studio:studioState(),course:courseState()});
+let data=blank(), canSave=true, page='course', displayQuiz=null, stage=0, program=[], result='', spot=null, frame=false;
 try {
  const saved=JSON.parse(localStorage.getItem(key)??localStorage.getItem('code-school.v1'));
  if (saved && typeof saved==='object') {
-  data.studio=studioState(saved.studio);
+  data.studio=studioState(saved.studio); data.course=courseState(saved.course);
   if (LANGS.includes(saved.lang)) data.lang=saved.lang;
   if (Array.isArray(saved.lessons)) data.lessons=lessons.filter(l=>saved.lessons.includes(l[0])).map(l=>l[0]);
   if (Array.isArray(saved.games)) data.games=maps.filter(m=>saved.games.includes(m[0])).map(m=>m[0]);
@@ -403,12 +851,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const act=(id,label,kind='quiet',attrs='')=>'<button type="button" id="'+id+'" data-action="'+id+'" class="'+kind+'" '+attrs+'>'+esc(label)+'</button>';
 const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
 const index=()=>lessons.findIndex(l=>l[0]===page);
-const ids=['studio','home','arcade','resources','progress'];
+const ids=['course','studio','home','arcade','resources','progress'];
 const workshop=createStudio({get:()=>data.studio,save,render,t,act,esc,app});
+const course=createCourse({get:()=>data.course,lang:()=>data.lang,save,render,act,esc,app,openStudio:n=>{go('studio');workshop.click('s-mode-'+['mission1','mission2','debugMission','editor'][n-1]);}});
 const opt={ru:'Русский',uk:'Українська',de:'Deutsch',en:'English'};
 function header() {
  const nav=index()>=0?'home':page;
- return '<a class="skip" href="#main">'+t('skip')+'</a><header><div class="shell"><div class="brand"><span class="logo" aria-hidden="true">&lt;/&gt;</span>'+t('name')+'</div><nav aria-label="'+esc(t('nav'))+'">'+ids.map(id=>act(id,t(id),'quiet',nav===id?'aria-current="page"':'')).join('')+'</nav><label class="lang" for="locale">'+t('lang')+' <select id="locale">'+LANGS.map(x=>'<option value="'+x+'" lang="'+x+'" '+(data.lang===x?'selected':'')+'>'+opt[x]+'</option>').join('')+'</select></label></div></header>';
+ return '<a class="skip" href="#main">'+t('skip')+'</a><header><div class="shell"><div class="brand"><span class="logo" aria-hidden="true">&lt;/&gt;</span>'+t('name')+'</div><nav aria-label="'+esc(t('nav'))+'">'+ids.map(id=>act(id,id==='course'?course.label():t(id),'quiet',nav===id?'aria-current="page"':'')).join('')+'</nav><label class="lang" for="locale">'+t('lang')+' <select id="locale">'+LANGS.map(x=>'<option value="'+x+'" lang="'+x+'" '+(data.lang===x?'selected':'')+'>'+opt[x]+'</option>').join('')+'</select></label></div></header>';
 }
 function renderHome() {
  const next=lessons.find(l=>!data.lessons.includes(l[0]))?.[0] || lessons[0][0];
@@ -438,7 +887,7 @@ function render(focus) {
  document.documentElement.lang=data.lang;
  document.title=t('name');
  const i=index();
- app.innerHTML=header()+'<main class="shell" id="main" tabindex="-1">'+(i>=0?renderLesson(i):page==='studio'?workshop.render():page==='arcade'?renderArcade():page==='resources'?renderResources():page==='progress'?renderProgress():renderHome())+'</main><footer><div class="shell">'+t(canSave?'privacy':'memory')+' · v0.2.1-dev</div></footer>';
+ app.innerHTML=header()+'<main class="shell" id="main" tabindex="-1">'+(i>=0?renderLesson(i):page==='course'?course.render():page==='studio'?workshop.render():page==='arcade'?renderArcade():page==='resources'?renderResources():page==='progress'?renderProgress():renderHome())+'</main><footer><div class="shell">'+t(canSave?'privacy':'memory')+' · v0.3.0</div></footer>';
  if (focus) { const el=document.getElementById(focus); (el&&!el.disabled?el:document.getElementById('main')).focus({preventScroll:true}); }
 }
 function go(destination) {
@@ -460,6 +909,7 @@ function run() {
  result=hit?'blocked':pos===target?'arrived':'short';
  if(result==='arrived'&&!data.games.includes(id)) {data.games.push(id);save();}
 }
+app.addEventListener('input',e=>{if(page==='course')course.input(e);});
 app.addEventListener('change',e=>{
  if(e.target.id==='s-file'){void workshop.importFile(e.target);return;}
  if(e.target.id==='s-theme'){workshop.chooseTheme(e.target.value);return;}
@@ -470,6 +920,7 @@ app.addEventListener('click',e=>{
  if(!button) return;
  const a=button.dataset.action, i=index();
  if(ids.includes(a)) return go(a);
+ if(a.startsWith('c-')&&page==='course') return course.click(a);
  if(a==='s-learn')return go(data.studio.mode==='debugMission'?'debug':data.studio.mode==='mission2'?'if':'steps');
  if(a.startsWith('s-')&&page==='studio')return workshop.click(a);
  if(a.startsWith('go-')) return go(a.slice(3));
